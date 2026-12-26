@@ -6,14 +6,15 @@ O Banguela é uma homenagem, não um mascote genérico. A história completa per
 
 ## Estado atual
 
-A Etapa 1 entrega a fundação do contrato HTTP v1, `GET /health`, `POST /api/v1/chat`, testes de integração e execução local em Docker. A resposta do chat ainda é fixa: a base de conhecimento, o RAG local, os jogos e o armazenamento não estão implementados nesta etapa.
+A Etapa 1 entrega a fundação do contrato HTTP v1 e a Etapa 2 substitui a resposta fixa por conhecimento curado e RAG local: busca FTS5 + vetores esparsos de n-gramas, respostas ancoradas em fatos aprovados, tolerância a acentos/typos e abstinência quando falta fonte. Jogos, armazenamento de sessão, contato e retenção ainda entram nas próximas etapas.
 
 ## Stack
 
 - ASP.NET Core Minimal API em .NET 10.
 - xUnit e `WebApplicationFactory` para testes HTTP.
+- SQLite FTS5 em memória e vetores locais sem modelo pago ou serviço externo.
 - Docker multi-stage para publicar uma imagem enxuta.
-- Sem LLM externo, serviço pago, segredo ou banco nesta etapa.
+- Sem LLM externo, serviço pago ou segredo no repositório.
 
 ## Executar localmente
 
@@ -50,9 +51,10 @@ O container expõe `/health` como healthcheck e tem limite inicial de memória d
 ## Contrato e documentação
 
 - [Contrato HTTP v1](API-CONTRACT.md)
+- [Documento técnico do RAG](rag/README.md)
 - [Especificação completa](BANGUELA-API.md)
 - [Instruções do repositório](AGENTS.md)
 
 ## Próximas etapas
 
-O roadmap detalhado está em `BANGUELA-API.md`. A próxima etapa depende de aprovação e adicionará conhecimento curado e RAG local, sem custo recorrente. Nenhuma conversa ou informação de visitante é usada para ensinar o bot automaticamente.
+O roadmap detalhado está em `BANGUELA-API.md`. O RAG atual usa vetores esparsos determinísticos para preservar o limite de memória; não é um embedding neural e não substitui um benchmark no homelab. Nenhuma conversa ou informação de visitante é usada para ensinar o bot automaticamente.

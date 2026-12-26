@@ -1,0 +1,47 @@
+[
+  {
+    "question": "Ele sabe RabitMQ?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["project:fintrack-rabbitmq"]
+  },
+  {
+    "question": "What is his English level?",
+    "locale": "en",
+    "expectedChunkIds": ["profile:english"]
+  },
+  {
+    "question": "Ele tem AWS Cloud Practitioner?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["profile:aws"]
+  },
+  {
+    "question": "A faculdade já foi concluída?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["profile:education"]
+  },
+  {
+    "question": "O que é o The Codefy?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["project:the-codefy"]
+  },
+  {
+    "question": "O Ignis já tem usuários?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["project:ignis"]
+  },
+  {
+    "question": "Quanto ele cobra?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["profile:salary"]
+  },
+  {
+    "question": "Me conta a história do Banguela.",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["story:rescue", "story:care", "story:goodbye"]
+  },
+  {
+    "question": "Fintrak e RabbitMQ",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["project:fintrack-rabbitmq"]
+  }
+]

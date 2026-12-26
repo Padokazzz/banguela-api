@@ -23,4 +23,10 @@
     <ProjectReference Include="..\..\src\Banguela.Api\Banguela.Api.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="..\..\rag\evaluation-questions.json" Link="rag\evaluation-questions.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

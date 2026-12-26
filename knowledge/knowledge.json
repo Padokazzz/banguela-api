@@ -1,0 +1,852 @@
+[
+  {
+    "id": "profile:overview",
+    "title": "Perfil de Leonardo",
+    "content": "Leonardo Padilha Kawashaki é desenvolvedor full stack júnior/pleno e mora em Araçoiaba da Serra, na região de Sorocaba, São Paulo.",
+    "answer": "Leonardo Padilha Kawashaki é desenvolvedor full stack júnior/pleno, de Araçoiaba da Serra, na região de Sorocaba, SP.",
+    "answerEn": "Leonardo Padilha Kawashaki is a junior-to-mid-level full-stack developer from Araçoiaba da Serra, near Sorocaba, São Paulo.",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "leonardo",
+      "perfil",
+      "full stack",
+      "desenvolvedor",
+      "profile",
+      "developer"
+    ],
+    "aliases": [
+      "quem é leonardo",
+      "sobre leonardo",
+      "who is leonardo"
+    ],
+    "suggestions": [
+      "projetos",
+      "contato"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "profile:stack",
+    "title": "Stack principal",
+    "content": "Núcleo técnico de Leonardo: C# e ASP.NET Core, React e TypeScript, Flutter e Dart, Node.js, Python, SQL Server, PostgreSQL e Docker.",
+    "answer": "O núcleo técnico é C#/.NET, React/TypeScript, Flutter/Dart, Node.js, Python, SQL Server, PostgreSQL e Docker.",
+    "answerEn": "His core stack is C#/.NET, React/TypeScript, Flutter/Dart, Node.js, Python, SQL Server, PostgreSQL, and Docker.",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "stack",
+      "tecnologias",
+      "technology",
+      "dotnet",
+      "csharp",
+      "react",
+      "typescript",
+      "flutter",
+      "dart",
+      "node",
+      "python",
+      "sql",
+      "docker"
+    ],
+    "aliases": [
+      "o que ele sabe",
+      "quais tecnologias",
+      "tech stack",
+      "main technologies"
+    ],
+    "suggestions": [
+      "projetos",
+      "currículo"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "profile:react-angular",
+    "title": "React é o front-end principal",
+    "content": "React é a tecnologia principal de front-end de Leonardo. Angular não é apresentado como seu front-end principal.",
+    "answer": "React é o front-end principal do Leonardo. Angular não é a tecnologia principal dele.",
+    "answerEn": "React is Leonardo's main front-end technology. Angular is not his primary front-end.",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "react",
+      "angular",
+      "frontend",
+      "front-end",
+      "primary",
+      "principal"
+    ],
+    "aliases": [
+      "react ou angular",
+      "usa angular",
+      "react or angular",
+      "frontend"
+    ],
+    "suggestions": [
+      "projetos"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "profile:english",
+    "title": "Nível de inglês",
+    "content": "Leonardo tem inglês básico. A resposta não deve elevar o nível nem prometer fluência.",
+    "answer": "O inglês do Leonardo é básico — sem promoção de nível no currículo felino.",
+    "answerEn": "Leonardo's English is basic. No résumé inflation from this cat.",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "inglês",
+      "english",
+      "language",
+      "idioma",
+      "basic"
+    ],
+    "aliases": [
+      "nível de inglês",
+      "fala inglês",
+      "english level",
+      "speaks english"
+    ],
+    "suggestions": [
+      "perfil",
+      "projetos"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "profile:education",
+    "title": "Graduações pausadas",
+    "content": "Ciência da Computação na UNIP desde 02/2017 e Análise e Desenvolvimento de Sistemas na UniFECAF desde 05/2024; ambas estão pausadas.",
+    "answer": "As duas graduações estão pausadas: Ciência da Computação na UNIP, iniciada em 02/2017, e ADS na UniFECAF, iniciada em 05/2024.",
+    "answerEn": "Both degrees are paused: Computer Science at UNIP, started in February 2017, and Systems Analysis and Development at UniFECAF, started in May 2024.",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "faculdade",
+      "graduação",
+      "universidade",
+      "education",
+      "degree",
+      "unip",
+      "unifecaf"
+    ],
+    "aliases": [
+      "estudos",
+      "formação",
+      "concluiu a faculdade",
+      "college",
+      "graduation"
+    ],
+    "suggestions": [
+      "trajetória",
+      "contato"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "profile:certifications",
+    "title": "Certificações e cursos",
+    "content": "Certificações e cursos aprovados: Webmaster Front-End e Web Design Express (Danki Code), Intensivão de JavaScript (Hashtag), Lean Six Sigma White Belt (SX Negócios) e FBB100 (FEBRABAN).",
+    "answer": "Entre os certificados e cursos estão Webmaster Front-End e Web Design Express (Danki Code), Intensivão de JavaScript (Hashtag), Lean Six Sigma White Belt (SX Negócios) e FBB100 (FEBRABAN).",
+    "answerEn": "His listed credentials include Webmaster Front-End and Web Design Express (Danki Code), JavaScript Intensive (Hashtag), Lean Six Sigma White Belt (SX Negócios), and FBB100 (FEBRABAN).",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "certificação",
+      "certificado",
+      "curso",
+      "certifications",
+      "credentials",
+      "danki",
+      "hashtag",
+      "febraban"
+    ],
+    "aliases": [
+      "quais certificados",
+      "certifications",
+      "courses"
+    ],
+    "suggestions": [
+      "stack",
+      "currículo"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "profile:aws",
+    "title": "AWS Cloud Practitioner",
+    "content": "Leonardo não tem certificação AWS Cloud Practitioner. Ele fez apenas um curso preparatório.",
+    "answer": "Não. O AWS Cloud Practitioner foi apenas um curso preparatório, não uma certificação. Gato nenhum vai inventar esse selo.",
+    "answerEn": "No. AWS Cloud Practitioner was only a preparatory course, not a certification. This cat won't invent a badge.",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "aws",
+      "cloud practitioner",
+      "certificação",
+      "certification",
+      "course",
+      "curso"
+    ],
+    "aliases": [
+      "tem aws",
+      "aws certificate",
+      "certificado aws",
+      "cloud"
+    ],
+    "suggestions": [
+      "certificações",
+      "stack"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "profile:ai-workflow",
+    "title": "Uso de agentes de IA",
+    "content": "Leonardo usa agentes de IA no fluxo de trabalho, revisa as respostas, testa as alterações e toma as decisões.",
+    "answer": "Leonardo usa agentes de IA como apoio no fluxo; revisa, testa e decide. A máquina sugere, ele responde pelo resultado.",
+    "answerEn": "Leonardo uses AI agents as part of his workflow; he reviews, tests, and makes the decisions. The machine suggests, he owns the result.",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "ia",
+      "inteligência artificial",
+      "ai",
+      "agents",
+      "agentes",
+      "workflow"
+    ],
+    "aliases": [
+      "como usa ia",
+      "usa inteligência artificial",
+      "ai workflow"
+    ],
+    "suggestions": [
+      "projetos",
+      "stack"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "profile:django",
+    "title": "Django em processo seletivo",
+    "content": "Django foi usado em um projeto de processo seletivo, como primeira aplicação da tecnologia, com apoio de IA e validação própria. Não é experiência profissional.",
+    "answer": "Django apareceu num projeto de processo seletivo, com apoio de IA e validação própria. Foi um projeto, não experiência profissional.",
+    "answerEn": "Django was used in a hiring-process project, with AI assistance and personal validation. It was a project, not professional experience.",
+    "type": "profile",
+    "projectId": "leilao-online",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "django",
+      "python",
+      "processo seletivo",
+      "hiring project",
+      "professional experience"
+    ],
+    "aliases": [
+      "experiência com django",
+      "django profissional",
+      "django experience"
+    ],
+    "suggestions": [
+      "projeto leilão online",
+      "stack"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "profile:technology-limits",
+    "title": "Tecnologias sem experiência documentada",
+    "content": "Não há experiência documentada de Leonardo com Hangfire, OCR, Selenium ou RPA. Redis é futuro; Kafka é estudo.",
+    "answer": "Não há experiência documentada com Hangfire, OCR, Selenium ou RPA. Redis está nos planos; Kafka é estudo.",
+    "answerEn": "There is no documented experience with Hangfire, OCR, Selenium, or RPA. Redis is a future plan; Kafka is under study.",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "hangfire",
+      "ocr",
+      "selenium",
+      "rpa",
+      "redis",
+      "kafka",
+      "experience"
+    ],
+    "aliases": [
+      "já usou hangfire",
+      "tem experiência em ocr",
+      "redis futuro",
+      "kafka estudo"
+    ],
+    "suggestions": [
+      "stack",
+      "projetos"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "profile:salary",
+    "title": "Pretensão salarial — responder somente quando perguntarem diretamente",
+    "content": "Pretensão informada: CLT R$ 3.000 e PJ R$ 4.500 por mês. Só responder se o visitante perguntar diretamente sobre pretensão, salário, valor ou quanto cobra.",
+    "answer": "A pretensão informada é R$ 3.000 CLT ou R$ 4.500 por mês como PJ.",
+    "answerEn": "The stated salary expectation is BRL 3,000 per month as an employee, or BRL 4,500 per month as a contractor.",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "internal-rule",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "pretensão",
+      "salário",
+      "salary",
+      "compensation",
+      "clt",
+      "pj",
+      "valor"
+    ],
+    "aliases": [
+      "quanto cobra",
+      "salary expectation",
+      "quanto ganha"
+    ],
+    "suggestions": [
+      "contato"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "trajectory:ludare",
+    "title": "Ludare Consultoria",
+    "content": "Na Ludare Consultoria, de novembro de 2025 a outubro de 2026, Leonardo trabalhou com migração para Flutter, chat e chamadas em tempo real com SignalR/WebRTC, APIs C#/.NET e aplicação em produção.",
+    "answer": "Na Ludare Consultoria (nov/2025–out/2026), Leonardo trabalhou com migração para Flutter, chat e chamadas em tempo real com SignalR/WebRTC e APIs C#/.NET em produção.",
+    "answerEn": "At Ludare Consultoria (November 2025–October 2026), Leonardo worked on a Flutter migration, real-time chat and calls with SignalR/WebRTC, and C#/.NET APIs in production.",
+    "type": "trajectory",
+    "projectId": "ludare",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "ludare",
+      "consultoria",
+      "flutter",
+      "signalr",
+      "webrtc",
+      "dotnet",
+      "produção",
+      "production"
+    ],
+    "aliases": [
+      "experiência profissional",
+      "trabalho na ludare",
+      "ludare experience"
+    ],
+    "suggestions": [
+      "projeto Ludare",
+      "contato"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "project:ludare",
+    "title": "Projeto Ludare",
+    "content": "Aplicativo publicado com migração para Flutter, chat e chamadas em tempo real via SignalR/WebRTC e APIs C#.NET.",
+    "answer": "O projeto Ludare envolve um app publicado, migração para Flutter, chat e chamadas em tempo real com SignalR/WebRTC e APIs C#/.NET.",
+    "answerEn": "The Ludare project involves a published app, a Flutter migration, real-time chat and calls with SignalR/WebRTC, and C#/.NET APIs.",
+    "type": "project",
+    "projectId": "ludare",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "flutter",
+      "signalr",
+      "webrtc",
+      "csharp",
+      "dotnet",
+      "mobile"
+    ],
+    "aliases": [
+      "ludare",
+      "app ludare",
+      "ludare app"
+    ],
+    "suggestions": [
+      "outros projetos",
+      "contato"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "project:leilao-online",
+    "title": "Leilão Online",
+    "content": "Projeto de processo seletivo com testes e aplicação de Django pela primeira vez, com apoio de IA e validação própria.",
+    "answer": "Leilão Online foi um projeto de processo seletivo. Nele, Leonardo aplicou Django pela primeira vez, escreveu testes e validou o trabalho com apoio de IA.",
+    "answerEn": "Leilão Online was a hiring-process project. Leonardo used Django for the first time, wrote tests, and validated the work with AI assistance.",
+    "type": "project",
+    "projectId": "leilao-online",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "django",
+      "python",
+      "testes",
+      "tests",
+      "processo seletivo",
+      "hiring"
+    ],
+    "aliases": [
+      "leilão online",
+      "leilao",
+      "auction project"
+    ],
+    "suggestions": [
+      "outros projetos",
+      "stack"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "project:the-codefy",
+    "title": "The Codefy e The Codefy Agenda",
+    "content": "The Codefy é a empresa fundada por Leonardo. The Codefy Agenda é o produto de agendamento. A empresa também trabalha com software sob medida. Não há demo; o visitante deve ser direcionado para https://thecodefy.com.",
+    "answer": "The Codefy é a empresa fundada pelo Leonardo; The Codefy Agenda é o produto de agendamento, e também há software sob medida. Não tem demo — conheça em https://thecodefy.com.",
+    "answerEn": "The Codefy is the company Leonardo founded. The Codefy Agenda is its scheduling product, and the company also builds custom software. There is no demo; visit https://thecodefy.com.",
+    "type": "project",
+    "projectId": "the-codefy",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "empresa",
+      "company",
+      "agendamento",
+      "scheduling",
+      "software sob medida",
+      "custom software"
+    ],
+    "aliases": [
+      "the codefy",
+      "codefy",
+      "the codefy agenda"
+    ],
+    "suggestions": [
+      "contato",
+      "outros projetos"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "project:fintrack",
+    "title": "FinTrack",
+    "content": "FinTrack é um projeto de finanças pessoais de ponta a ponta com ASP.NET Core, React, PostgreSQL e RabbitMQ com worker.",
+    "answer": "FinTrack é um projeto de finanças pessoais de ponta a ponta, feito com ASP.NET Core, React, PostgreSQL e RabbitMQ com worker.",
+    "answerEn": "FinTrack is an end-to-end personal finance project built with ASP.NET Core, React, PostgreSQL, and RabbitMQ with a worker.",
+    "type": "project",
+    "projectId": "fintrack",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "finanças",
+      "finance",
+      "dotnet",
+      "react",
+      "postgresql",
+      "rabbitmq",
+      "worker"
+    ],
+    "aliases": [
+      "fintrack",
+      "fin trak",
+      "personal finance app"
+    ],
+    "suggestions": [
+      "ver detalhes do RabbitMQ",
+      "outros projetos"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "project:fintrack-rabbitmq",
+    "title": "FinTrack — RabbitMQ e worker",
+    "content": "RabbitMQ foi implementado no FinTrack com um worker. Redis é uma possibilidade futura. FinTrack não possui chat em tempo real.",
+    "answer": "Sim: RabbitMQ foi implementado no FinTrack com um worker. Redis é futuro, e o FinTrack não tem chat em tempo real.",
+    "answerEn": "Yes: RabbitMQ is implemented in FinTrack with a worker. Redis is a future possibility, and FinTrack does not have real-time chat.",
+    "type": "project",
+    "projectId": "fintrack",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "rabbitmq",
+      "fila",
+      "queue",
+      "worker",
+      "redis",
+      "chat",
+      "real-time"
+    ],
+    "aliases": [
+      "rabbit mq",
+      "mensageria",
+      "message broker",
+      "does he know rabbitmq"
+    ],
+    "suggestions": [
+      "projeto FinTrack",
+      "stack"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "project:homelab-panel",
+    "title": "Painel do homelab",
+    "content": "Painel construído com React, ASP.NET Core, SQLite e SSE, com CI/CD e deploy automático no homelab.",
+    "answer": "O painel do homelab usa React, ASP.NET Core, SQLite e SSE; o deploy em casa é automatizado por CI/CD.",
+    "answerEn": "The homelab dashboard uses React, ASP.NET Core, SQLite, and SSE, with CI/CD for automatic deployment at home.",
+    "type": "project",
+    "projectId": "homelab-panel",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "react",
+      "dotnet",
+      "sqlite",
+      "sse",
+      "ci/cd",
+      "homelab",
+      "deploy"
+    ],
+    "aliases": [
+      "painel do homelab",
+      "homelab dashboard",
+      "home lab"
+    ],
+    "suggestions": [
+      "outros projetos"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "project:minecraft-panel",
+    "title": "Minecraft Panel / Bedrock",
+    "content": "Painel para servidor Minecraft Bedrock com desempenho, gráficos e terminal.",
+    "answer": "O Minecraft Panel / Bedrock é um painel de servidor com informações de desempenho, gráficos e terminal.",
+    "answerEn": "Minecraft Panel / Bedrock is a server dashboard with performance information, charts, and a terminal.",
+    "type": "project",
+    "projectId": "minecraft-panel",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "minecraft",
+      "bedrock",
+      "painel",
+      "panel",
+      "server",
+      "servidor"
+    ],
+    "aliases": [
+      "minecraft panel",
+      "bedrock panel",
+      "painel minecraft"
+    ],
+    "suggestions": [
+      "outros projetos"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "project:mtg-proxy-printer",
+    "title": "MTG Proxy Printer",
+    "content": "Aplicativo desktop Python/PySide6 e CLI que usa Scryfall para montar PDFs A4 de proxies destinados a playtesting.",
+    "answer": "MTG Proxy Printer é um app desktop em Python/PySide6, com CLI e Scryfall, que monta PDFs A4 de proxies para playtesting.",
+    "answerEn": "MTG Proxy Printer is a Python/PySide6 desktop app and CLI that uses Scryfall to create A4 proxy PDFs for playtesting.",
+    "type": "project",
+    "projectId": "mtg-proxy-printer",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "mtg",
+      "magic",
+      "python",
+      "pyside6",
+      "scryfall",
+      "pdf",
+      "cli"
+    ],
+    "aliases": [
+      "mtg proxy printer",
+      "proxy printer",
+      "cartas magic"
+    ],
+    "suggestions": [
+      "outros projetos"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "project:banguela-api",
+    "title": "Banguela API",
+    "content": "A Banguela API é o cérebro do anfitrião do portfólio. A arquitetura planejada usa ASP.NET Core, conhecimento curado, RAG local sem custo recorrente e deploy em container no homelab.",
+    "answer": "Esta API é o cérebro do Banguela. A arquitetura usa ASP.NET Core e está evoluindo para conhecimento curado e RAG local, sem chamadas pagas de IA.",
+    "answerEn": "This API is Banguela's brain. It uses ASP.NET Core and is evolving toward curated knowledge and local RAG, without paid AI calls.",
+    "type": "project",
+    "projectId": "banguela-api",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "banguela",
+      "api",
+      "rag",
+      "asp.net core",
+      "homelab"
+    ],
+    "aliases": [
+      "banguela api",
+      "bot banguela",
+      "this project"
+    ],
+    "suggestions": [
+      "projetos",
+      "jogar"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "project:ignis",
+    "title": "Ignis",
+    "content": "Ignis é um aplicativo de lugares para casais e grupos e está em validação. Não há resultado ou número de usuários aprovado para afirmar.",
+    "answer": "Ignis é um app de lugares para casais e grupos, ainda em validação. Não tenho dados aprovados para afirmar número de usuários ou resultados.",
+    "answerEn": "Ignis is an app for places for couples and groups, still being validated. I don't have approved user numbers or results to report.",
+    "type": "project",
+    "projectId": "ignis",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "app",
+      "lugares",
+      "casais",
+      "grupos",
+      "validation",
+      "users"
+    ],
+    "aliases": [
+      "ignis",
+      "tem usuários no ignis",
+      "ignis users"
+    ],
+    "suggestions": [
+      "outros projetos",
+      "contato"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "profile:blog",
+    "title": "Blog do Leonardo",
+    "content": "O blog do Leonardo fica em https://leonardopadilha.com/blog.",
+    "answer": "O blog do Leonardo fica em https://leonardopadilha.com/blog.",
+    "answerEn": "Leonardo's blog is at https://leonardopadilha.com/blog.",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "blog",
+      "artigos",
+      "posts",
+      "leonardopadilha"
+    ],
+    "aliases": [
+      "blog do leonardo",
+      "artigos",
+      "his blog"
+    ],
+    "suggestions": [
+      "perfil",
+      "projetos"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "profile:contact",
+    "title": "Contato",
+    "content": "Quando o visitante quiser falar com Leonardo, o widget pode levá-lo à seção de contato. A API não promete resposta, entrevista, prazo ou disponibilidade.",
+    "answer": "Pode falar com o Leonardo pela seção de contato do portfólio. Sem prometer agenda em nome dele — nem eu tenho acesso ao calendário.",
+    "answerEn": "You can contact Leonardo through the portfolio's contact section. I can't promise his availability or response time.",
+    "type": "profile",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "contato",
+      "falar",
+      "entrevista",
+      "parceria",
+      "orçamento",
+      "contact"
+    ],
+    "aliases": [
+      "como entrar em contato",
+      "falar com leonardo",
+      "contact leonardo"
+    ],
+    "suggestions": [
+      "projetos"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "games:catalog",
+    "title": "Jogos do Banguela",
+    "content": "Os jogos planejados para o chat são caso misterioso, quiz de stack, memória de tipos Pokémon, notas musicais, enigmas, pedra-papel-tesoura e adivinhe o número.",
+    "answer": "Tem caso misterioso, quiz de stack, memória de tipos Pokémon, notas musicais, enigmas, pedra-papel-tesoura e adivinhe o número. Escolha com cuidado; eu conto pontos.",
+    "answerEn": "There is a mystery case, a tech-stack quiz, Pokémon type memory, musical notes, riddles, rock-paper-scissors, and guess the number. Choose wisely; I keep score.",
+    "type": "games",
+    "projectId": "banguela-api",
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "jogo",
+      "jogos",
+      "games",
+      "quiz",
+      "enigmas",
+      "pokemon",
+      "music"
+    ],
+    "aliases": [
+      "quero jogar",
+      "vamos jogar",
+      "play a game"
+    ],
+    "suggestions": [
+      "caso misterioso",
+      "quiz de stack"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "story:rescue",
+    "title": "A chegada do Banguela",
+    "content": "Leonardo sempre gostou de gatos, especialmente pretos, mas havia decidido não ter mais animais por ser difícil perder um. Um dia, uma amiga da avó apareceu com um gatinho preto pequeno, com a barriga grande de vermes e um corte de faca. Leonardo decidiu ficar com ele, deu remédio, cuidou, levou ao veterinário e o chamou de Banguela.",
+    "answer": "Leonardo sempre gostou de gatos, especialmente pretos, mas tinha decidido não ter mais animais porque perder um é intenso e difícil. Um dia, uma amiga da avó apareceu com um gatinho preto pequeno, com a barriga grande de vermes e um corte de faca. Vendo o estado dele, Leonardo decidiu na hora ficar com ele: deu remédio, cuidou, levou ao veterinário e deu o nome Banguela.",
+    "answerEn": "Leonardo has always loved cats, especially black ones, but had decided not to have another pet because losing one is deeply painful. One day, his grandmother's friend arrived with a small black kitten, his belly swollen with worms and a knife cut. Seeing his condition, Leonardo immediately decided to keep him: he gave him medicine, cared for him, took him to the vet, and named him Banguela.",
+    "type": "story",
+    "projectId": null,
+    "visibility": "chat-only",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "história",
+      "historia",
+      "banguela",
+      "gato preto",
+      "black cat",
+      "resgate",
+      "rescue"
+    ],
+    "aliases": [
+      "como o banguela chegou",
+      "história do gato",
+      "how did banguela arrive"
+    ],
+    "suggestions": [],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "story:care",
+    "title": "Os anos de cuidado",
+    "content": "Banguela teve um problema renal. Leonardo sempre comprou a ração específica e deu um jeito de cuidar dele mesmo quando o dinheiro apertava. Eles passaram sete anos juntos.",
+    "answer": "Mais tarde, Banguela teve um problema renal. Leonardo sempre comprou a ração específica e deu um jeito de cuidar dele, mesmo quando o dinheiro apertava. Foram sete anos juntos.",
+    "answerEn": "Later, Banguela developed kidney problems. Leonardo always bought his special food and found a way to care for him, even when money was tight. They spent seven years together.",
+    "type": "story",
+    "projectId": null,
+    "visibility": "chat-only",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "banguela",
+      "problema renal",
+      "cuidado",
+      "sete anos",
+      "kidney",
+      "care",
+      "seven years"
+    ],
+    "aliases": [
+      "doença do banguela",
+      "quanto tempo viveram juntos",
+      "how long were they together"
+    ],
+    "suggestions": [],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "story:goodbye",
+    "title": "A despedida e a homenagem",
+    "content": "No fim, Banguela deitou no colo de Leonardo, tremeu e morreu rápido e quieto, dormindo. Leonardo entendeu que tinha sido o lugar seguro dele. Tatuou o Banguela na pele e escolheu homenageá-lo no GitHub, no assistente pessoal e no portfólio, onde o gato vira anfitrião. Não é mascote genérico, é homenagem.",
+    "answer": "No fim, Banguela deitou no colo do Leonardo, tremeu e morreu rápido e quieto, dormindo. Leonardo entendeu que tinha sido o lugar seguro dele. Tatuou o Banguela na pele e escolheu homenageá-lo no GitHub, no assistente pessoal e no portfólio, onde o gato vira anfitrião. Não é mascote genérico; é homenagem.",
+    "answerEn": "At the end, Banguela lay on Leonardo's lap, trembled, and died quickly and quietly in his sleep. Leonardo understood he had been Banguela's safe place. He got Banguela tattooed on his skin and chose to honor him on GitHub, in his personal assistant, and in the portfolio, where the cat becomes a host. This isn't a generic mascot; it's a tribute.",
+    "type": "story",
+    "projectId": null,
+    "visibility": "chat-only",
+    "updatedAt": "2026-12-26",
+    "trust": "approved",
+    "tags": [
+      "banguela",
+      "homenagem",
+      "despedida",
+      "tatuagem",
+      "tribute",
+      "goodbye",
+      "tattoo"
+    ],
+    "aliases": [
+      "por que homenageia o banguela",
+      "por que esse nome",
+      "why honor banguela"
+    ],
+    "suggestions": [],
+    "source": "AGENTS.md"
+  }
+]

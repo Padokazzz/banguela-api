@@ -40,10 +40,14 @@ Verificação pública, sem dependência de banco e sem informações internas:
 
 ```json
 {
-  "reply": "Meu cérebro ainda está sendo preparado. A conversa completa chega na próxima etapa.",
-  "suggestions": [],
+  "reply": "FinTrack é um projeto de finanças pessoais de ponta a ponta, feito com ASP.NET Core, React, PostgreSQL e RabbitMQ com worker.",
+  "suggestions": [
+    { "label": "Outros projetos", "message": "Quais projetos ele fez?" },
+    { "label": "Falar com Leonardo", "message": "Como entro em contato?" }
+  ],
   "action": {
-    "type": "none"
+    "type": "goToProject",
+    "projectId": "fintrack"
   },
   "mood": "idle",
   "game": null
@@ -52,4 +56,4 @@ Verificação pública, sem dependência de banco e sem informações internas:
 
 `action.type` aceita `scrollToSection`, `goToProject`, `openDemo`, `openContact`, `openBlog`, `openResume` e `none`. A API apenas descreve uma ação; o widget é responsável por executá-la.
 
-Entrada inválida retorna `400 Bad Request` com um objeto `errors` por campo. O chat desta primeira etapa é intencionalmente fixo; recuperação de conhecimento e composição contextual entram na etapa seguinte.
+Entrada inválida retorna `400 Bad Request` com um objeto `errors` por campo. O texto acima é um exemplo; na Etapa 2, a resposta depende das fontes aprovadas recuperadas. Quando não encontra evidência suficiente, a API admite que não sabe e oferece caminhos alternativos.

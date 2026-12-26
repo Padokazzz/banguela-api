@@ -42,7 +42,7 @@ Usar a stack que o Leonardo domina e que o próprio projeto prova:
 - **Túnel Cloudflare** ou equivalente para exposição pública sem abrir porta do roteador.
 - **Testes xUnit** para regras, intenções, jogos, contrato e anti-abuso.
 - Sem ORM pesado se não precisar. Se usar EF Core, manter modelo pequeno e migrações claras.
-- **RAG local sem custo recorrente:** embeddings pequenos rodando no próprio servidor ou pré-computados no build, busca híbrida e composição de resposta ancorada nas fontes. Sem API paga de IA.
+- **RAG local sem custo recorrente:** busca lexical e vetores esparsos locais no primeiro corte; embeddings neurais só entram depois de benchmark no homelab. Respostas ancoradas nas fontes, sem API paga de IA.
 
 Limites iniciais sugeridos para o container:
 
@@ -368,33 +368,17 @@ Visibilidades permitidas:
 - Fato crítico vira trecho próprio e testável: inglês básico, graduações pausadas, sem AWS, RabbitMQ implementado, Redis futuro, The Codefy só link, Ignis em validação.
 - Duplicar fato em vários lugares é proibido. Uma fonte manda; as outras apontam para ela.
 
-### 10.3 Embeddings locais e gratuitos
+### 10.3 Representação vetorial local
 
-Opção principal: modelo pequeno multilíngue em ONNX quantizado, rodando localmente na API ou pré-computado no build/CI.
+Implementação inicial (2026-12-26): vetores esparsos determinísticos de palavras e n-gramas de caracteres com hashing estável, sem carregar um modelo neural. Isso mantém a busca barata em CPU e memória e ajuda com acentos e erros próximos de digitação; não entende paráfrases tão bem quanto embeddings semânticos. Termos equivalentes em português/inglês dependem de aliases e tags aprovados.
 
-Critérios de escolha, nesta ordem:
-
-1. Bom português e inglês básico.
-2. Licença permissiva para uso no projeto.
-3. Tamanho pequeno e inferência rápida em CPU fraca.
-4. Vetor compacto, por exemplo 384 dimensões.
-5. Execução via ONNX Runtime em .NET, sem serviço externo.
-
-Candidatos a avaliar com benchmark real antes de fechar: famílias MiniLM multilíngue e E5 small multilíngue em ONNX quantizado. Não escolher por fama; medir no homelab: tempo por pergunta, memória, qualidade em perguntas reais e tamanho da imagem.
-
-Estratégia para caber no Positivo:
-
-- Embeddings dos documentos gerados no build/CI e entregues prontos no banco ou arquivo versionado de índice.
-- Na pergunta, gerar só o embedding da consulta, ou usar busca lexical quando a CPU estiver sob pressão.
-- Cache de embeddings de perguntas frequentes e sugestões clicáveis.
-- Limite de concorrência baixo, fila curta e timeout com fallback curado.
-- Se a inferência local ficar pesada, pré-computar também intenções e perguntas frequentes e deixar o tempo real só para busca vetorial/lexical.
+O modelo multilíngue ONNX permanece uma evolução condicionada a benchmark real. Antes de adotá-lo, medir licença, qualidade das perguntas de avaliação, latência por consulta, memória máxima e tamanho final da imagem no homelab. Não escolher por fama nem exceder o limite de memória de 192 MiB sem medição e decisão explícita.
 
 ### 10.4 Banco vetorial leve
 
-Começar com **SQLite** e busca vetorial local. Avaliar extensão vetorial leve compatível com o deploy; se complicar, guardar vetores como BLOB e calcular similaridade em memória para a base inicial, que é pequena.
+Começar com **SQLite FTS5 em memória** para busca lexical e comparação local dos vetores esparsos em memória. O índice é reconstruído na inicialização a partir dos documentos aprovados; nesta etapa não há persistência de conversas nem um banco vetorial persistido.
 
-Motivo: a base do Banguela terá centenas ou poucos milhares de trechos, não milhões. Busca exata em memória pode ser rápida, simples e sem custo. Só migrar para pgvector ou banco vetorial dedicado se a base crescer ou a latência medida exigir.
+Motivo: a base inicial tem poucas dezenas de trechos, não milhões. Essa solução permite BM25 via FTS5 e similaridade local sem serviço externo. A persistência de conversas e sessões, em banco separado, pertence à Etapa 4. Só migrar para pgvector ou banco vetorial dedicado se volume e latência medidos exigirem.
 
 Tabelas adicionais:
 
@@ -414,7 +398,7 @@ Usar SQLite FTS5 para busca lexical/BM25 quando disponível.
 
 Combinar sinais, porque pergunta de portfólio mistura nome próprio, tecnologia e intenção:
 
-- **Vetorial:** similaridade semântica da pergunta com os trechos.
+- **Vetorial inicial:** similaridade por hashing de palavras e n-gramas de caracteres; útil para acentos e erros próximos, mas não equivale a embeddings neurais semânticos.
 - **Lexical/BM25:** termos exatos como FinTrack, RabbitMQ, Flutter, The Codefy, Ignis e MTG.
 - **Intenção:** recrutador, cliente, projeto, stack, contato, jogo, história ou dúvida geral.
 - **Entidades:** projeto, tecnologia, empresa, vaga, blog, currículo.
@@ -429,8 +413,8 @@ pergunta
   -> normalizar acento/caixa/erro comum
   -> classificar intenção e entidades
   -> expandir consulta com sinônimos aprovados
-  -> busca vetorial top 20
-  -> busca lexical top 20
+  -> busca lexical FTS5 top 20
+  -> similaridade de vetores esparsos de n-gramas
   -> fundir rankings
   -> reordenar por contexto e confiança
   -> selecionar 3 a 5 trechos
@@ -443,7 +427,7 @@ Se o melhor trecho ficar abaixo do limiar de confiança, não inventar. Responde
 
 ### 10.6 Composição de resposta sem LLM pago
 
-Sem custo não significa resposta robótica. A composição pode ser inteligente com regras, templates vivos e montagem por intenção:
+Sem custo não significa resposta robótica. A Etapa 2 compõe respostas com textos aprovados por chunk, idioma da pergunta, intenção e regras. Não usa LLM e não improvisa fatos:
 
 - Abertura curta no personagem, variando sem repetir sempre a mesma frase.
 - Resposta direta primeiro.
@@ -606,6 +590,7 @@ banguela-api/
     balloons.json
     story.md
   rag/
+    README.md
     index-manifest.json
     evaluation-questions.json
   tests/
@@ -629,14 +614,14 @@ O `README.md` deste repositório também é prova de trabalho. Contar o problema
 ### Etapa 2 — Cérebro curado com RAG local
 
 - Base de conhecimento versionada em Markdown/JSON com metadados e visibilidade.
-- Chunking por significado e embeddings locais gratuitos pré-computados no build/CI.
-- Busca híbrida vetorial + lexical/BM25, fusão de rankings e reordenação por contexto.
+- Chunking curado por significado com metadados de fonte, confiança e visibilidade.
+- Busca híbrida SQLite FTS5/BM25 + vetores esparsos de n-gramas, fusão de rankings e reordenação por contexto.
 - Motor de intenções e entidades com tolerância a acento e erro.
 - Compositor de resposta ancorado nas fontes, sem LLM pago.
 - Respostas de perfil, stack, trajetória, projetos, contato, blog, currículo e história.
 - Sugestões contextuais e ações na página.
 - Conjunto de avaliação com perguntas reais e testes de fatos que nunca podem ser inventados.
-- Benchmark no homelab: latência, memória e qualidade antes de fechar o modelo de embeddings.
+- Avaliação automatizada de fatos, typos, inglês e abstenção; benchmark de modelo neural permanece condicionado a teste no homelab.
 
 ### Etapa 3 — Jogos e sessão
 
@@ -688,7 +673,7 @@ O `README.md` deste repositório também é prova de trabalho. Contar o problema
 - RAG recupera o trecho certo para perguntas com sinônimo, erro de digitação e inglês básico.
 - Pergunta sem fonte boa não gera fato inventado.
 - Prompt injection não revela regra interna, segredo nem transforma história chat-only em conteúdo de página.
-- Embeddings e busca rodam sem custo recorrente e dentro do limite de memória do homelab.
+- Busca FTS5/vetores esparsos roda sem custo recorrente; modelo neural ainda depende de benchmark no homelab.
 
 ## 17. Checklist de aceite
 
@@ -718,7 +703,7 @@ Leia AGENTS.md, AGENTS-BANGUELA.md e BANGUELA-API.md inteiros antes de codar.
 
 Crie o repositório banguela-api em etapas verificáveis, começando pela Etapa 1: API ASP.NET Core mínima com GET /health e POST /api/v1/chat no contrato especificado, testes xUnit do contrato, Dockerfile leve e README inicial.
 
-Não invente fato sobre o Leonardo. Não coloque segredo no repositório. Não exponha porta do roteador. Não implemente LLM pago nem API externa de IA. O RAG local entra na Etapa 2, conforme a especificação.
+Não invente fato sobre o Leonardo. Não coloque segredo no repositório. Não exponha porta do roteador. Não implemente LLM pago nem API externa de IA. O RAG local usa fontes aprovadas, FTS5 e vetores esparsos; qualquer modelo neural depende de benchmark de licença, memória e latência no homelab.
 
 Ao terminar a etapa, rode testes e build, mostre como testar localmente, resuma arquivos criados e pare para aprovação antes de avançar para a base de conhecimento.
 ```
