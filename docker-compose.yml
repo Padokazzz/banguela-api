@@ -1,0 +1,9 @@
+services:
+  banguela-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8080:8080"
+    mem_limit: 192m
+    restart: unless-stopped

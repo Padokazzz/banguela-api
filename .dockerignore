@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/TestResults/
+**/coverage/
+.git/
+.vs/
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+.DS_Store
