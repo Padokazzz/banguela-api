@@ -34,7 +34,7 @@ Verificação pública, sem dependência de banco e sem informações internas:
 }
 ```
 
-`sessionId` é obrigatório e limitado a 128 caracteres. `message` é obrigatório e limitado a 500 caracteres. `locale` e `context` são opcionais; os campos textuais do contexto têm limites individuais. A sessão deve ser anônima; não envie dados de formulário, credenciais ou outros dados sensíveis.
+`sessionId` é obrigatório e limitado a 128 caracteres. `message` é obrigatório e limitado a 500 caracteres. `locale` e `context` são opcionais; os campos textuais do contexto têm limites individuais. A sessão deve ser anônima; não envie dados de formulário, credenciais ou outros dados sensíveis. Na Etapa 3, a memória de sessão é volátil, expira após 30 minutos sem atividade e não sobrevive à reinicialização da API.
 
 ### Saída
 
@@ -56,4 +56,43 @@ Verificação pública, sem dependência de banco e sem informações internas:
 
 `action.type` aceita `scrollToSection`, `goToProject`, `openDemo`, `openContact`, `openBlog`, `openResume` e `none`. A API apenas descreve uma ação; o widget é responsável por executá-la.
 
+Durante um jogo, `game` contém o estado resumido da rodada e o placar da sessão:
+
+```json
+{
+  "id": "stack-quiz",
+  "status": "active",
+  "round": 2,
+  "score": 1,
+  "attemptsRemaining": 1,
+  "scores": { "stack-quiz": 1 }
+}
+```
+
+Os sete jogos disponíveis são caso misterioso, quiz de stack, memória de tipos Pokémon, notas musicais, enigmas, pedra-papel-tesoura e adivinhe o número. Pedir a lista de jogos retorna uma sugestão clicável para cada um. O jogo ativo e o placar ficam isolados por sessão anônima.
+
 Entrada inválida retorna `400 Bad Request` com um objeto `errors` por campo. O texto acima é um exemplo; na Etapa 2, a resposta depende das fontes aprovadas recuperadas. Quando não encontra evidência suficiente, a API admite que não sabe e oferece caminhos alternativos.
+
+## `POST /api/v1/balloon`
+
+Recebe `sessionId` e contexto de página opcional, com os mesmos limites de sessão e contexto do chat. A resposta contém somente balões aprovados para exibição na página (`visibility: chat-and-page`); a história pessoal do Banguela, marcada como exclusiva do chat, não é elegível.
+
+```json
+{
+  "sessionId": "anonymous-session",
+  "context": {
+    "section": "projetos",
+    "projectId": "fintrack"
+  }
+}
+```
+
+```json
+{
+  "text": "FinTrack tem RabbitMQ com worker. Finalmente, uma fila com assunto.",
+  "message": "Me conta do FinTrack.",
+  "mood": "idle"
+}
+```
+
+O widget continua responsável pelo ritmo, visibilidade, pausa e fallback local dos balões.

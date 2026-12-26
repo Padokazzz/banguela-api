@@ -625,10 +625,10 @@ O `README.md` deste repositório também é prova de trabalho. Contar o problema
 
 ### Etapa 3 — Jogos e sessão
 
-- Sessão anônima com memória curta.
-- Sete jogos com estado e placar.
-- Balões contextuais pela API, com fallback local no widget.
-- Testes de fluxo completo de cada jogo.
+- [x] Sessão anônima com memória curta e expiração por inatividade.
+- [x] Sete jogos com estado e placar por sessão.
+- [x] Balões contextuais pela API; fallback local permanece responsabilidade do widget.
+- [x] Testes de início, resposta, conclusão, cancelamento e placar.
 
 ### Etapa 4 — Registro, contato e anti-abuso
 
@@ -677,15 +677,15 @@ O `README.md` deste repositório também é prova de trabalho. Contar o problema
 
 ## 17. Checklist de aceite
 
-- [ ] Repositório separado criado com `AGENTS.md`, README e esta especificação
-- [ ] API leve em ASP.NET Core com `/health` e chat versionado
-- [ ] Base de conhecimento honesta, versionada e testável
-- [ ] RAG local sem custo com embeddings, busca híbrida e reordenação
-- [ ] Avaliação de recuperação e fatos sem invenção
-- [ ] Projetos explicados sem inventar fato
-- [ ] História do Banguela somente na conversa
-- [ ] Sugestões contextuais e ações na página funcionando
-- [ ] Sete jogos com estado e placar
+- [x] Repositório separado criado com `AGENTS.md`, README e esta especificação
+- [x] API leve em ASP.NET Core com `/health` e chat versionado
+- [x] Base de conhecimento honesta, versionada e testável
+- [x] RAG local sem custo com vetores esparsos, busca híbrida e reordenação
+- [x] Avaliação de recuperação e fatos sem invenção
+- [x] Projetos explicados sem inventar fato
+- [x] História do Banguela somente na conversa
+- [x] Sugestões contextuais e ações na página funcionando
+- [x] Sete jogos com estado e placar
 - [ ] Fallback local quando a API cai ou demora
 - [ ] Registro mínimo, retenção curta e limpeza automática
 - [ ] Aviso de contato/interesse real ao Leonardo
@@ -693,8 +693,8 @@ O `README.md` deste repositório também é prova de trabalho. Contar o problema
 - [ ] Docker/GHCR/CI/CD iguais ao padrão do homelab
 - [ ] Túnel público sem abrir porta do roteador
 - [ ] Monitoramento e backup configurados
-- [ ] Testes de fatos, jogos, contrato, abuso e fallback passando
-- [ ] README contando o projeto como prova de trabalho
+- [x] Testes de fatos, jogos, contrato e bloqueio de prompt injection passando
+- [x] README contando o projeto como prova de trabalho
 
 ## 18. Prompt inicial para o agente implementador
 

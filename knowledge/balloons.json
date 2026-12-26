@@ -1,0 +1,47 @@
+[
+  {
+    "id": "projects-general",
+    "text": "Você está nos projetos. Quer ver algo além de uma coleção de prints bonitos?",
+    "message": "Me mostra os projetos com prova.",
+    "mood": "idle",
+    "section": "projetos",
+    "projectId": null,
+    "visibility": "chat-and-page"
+  },
+  {
+    "id": "fintrack",
+    "text": "FinTrack tem RabbitMQ com worker. Finalmente, uma fila com assunto.",
+    "message": "Me conta do FinTrack.",
+    "mood": "idle",
+    "section": null,
+    "projectId": "fintrack",
+    "visibility": "chat-and-page"
+  },
+  {
+    "id": "ludare",
+    "text": "No projeto Ludare tem Flutter, SignalR e WebRTC. Parece que alguém não ficou só no CRUD.",
+    "message": "Me conta do projeto Ludare.",
+    "mood": "idle",
+    "section": null,
+    "projectId": "ludare",
+    "visibility": "chat-and-page"
+  },
+  {
+    "id": "about-general",
+    "text": "Quer saber o que o Leonardo constrói? Eu finjo que não estava esperando essa pergunta.",
+    "message": "Quem é o Leonardo?",
+    "mood": "idle",
+    "section": "sobre",
+    "projectId": null,
+    "visibility": "chat-and-page"
+  },
+  {
+    "id": "default",
+    "text": "Estou aqui. Não é que eu estivesse fazendo alguma coisa importante.",
+    "message": "Me mostra os projetos.",
+    "mood": "idle",
+    "section": null,
+    "projectId": null,
+    "visibility": "chat-and-page"
+  }
+]

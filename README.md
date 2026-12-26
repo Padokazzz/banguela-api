@@ -1,12 +1,12 @@
 # Banguela API
 
-O cérebro do Banguela, o gato anfitrião do portfólio de Leonardo Padilha Kawashaki. Este repositório mantém a API e, nas próximas etapas, a base de conhecimento, os jogos, a memória curta e os controles de abuso. O widget, o site e as demos ficam no repositório do portfólio.
+O cérebro do Banguela, o gato anfitrião do portfólio de Leonardo Padilha Kawashaki. Este repositório mantém a API, a base de conhecimento, os jogos e a memória curta. O widget, o site e as demos ficam no repositório do portfólio.
 
 O Banguela é uma homenagem, não um mascote genérico. A história completa permanece dentro da conversa e não deve ser publicada na página do portfólio.
 
 ## Estado atual
 
-A Etapa 1 entrega a fundação do contrato HTTP v1 e a Etapa 2 substitui a resposta fixa por conhecimento curado e RAG local: busca FTS5 + vetores esparsos de n-gramas, respostas ancoradas em fatos aprovados, tolerância a acentos/typos e abstinência quando falta fonte. Jogos, armazenamento de sessão, contato e retenção ainda entram nas próximas etapas.
+As Etapas 1–3 entregam a fundação do contrato HTTP v1, o conhecimento curado com RAG local e os jogos com memória curta por sessão. A busca usa FTS5 + vetores esparsos de n-gramas; respostas são ancoradas em fatos aprovados, toleram acentos/typos e se abstêm quando falta fonte. Os sete jogos mantêm placar por sessão; balões são curados e filtrados para uso público. Persistência, retenção, aviso de contato e controles de abuso ainda estão pendentes.
 
 ## Stack
 
@@ -57,4 +57,4 @@ O container expõe `/health` como healthcheck e tem limite inicial de memória d
 
 ## Próximas etapas
 
-O roadmap detalhado está em `BANGUELA-API.md`. O RAG atual usa vetores esparsos determinísticos para preservar o limite de memória; não é um embedding neural e não substitui um benchmark no homelab. Nenhuma conversa ou informação de visitante é usada para ensinar o bot automaticamente.
+O roadmap detalhado está em `BANGUELA-API.md`. A Etapa 4 adicionará persistência, retenção e anti-abuso; a Etapa 5 cobrirá publicação e operação no homelab. Essas etapas ainda não representam um deploy em produção. O RAG atual usa vetores esparsos determinísticos para preservar o limite de memória; não é um embedding neural e não substitui um benchmark no homelab. Nenhuma conversa ou informação de visitante é usada para ensinar o bot automaticamente.

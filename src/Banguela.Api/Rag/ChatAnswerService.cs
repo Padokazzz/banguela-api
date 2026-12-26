@@ -1,16 +1,26 @@
+using Banguela.Api.Chat;
 using Banguela.Api.Contracts;
+using Banguela.Api.Games;
 
 namespace Banguela.Api.Rag;
 
 public sealed class ChatAnswerService(
     QuestionAnalyzer analyzer,
-    HybridKnowledgeSearch search) : IChatAnswerService
+    HybridKnowledgeSearch search,
+    SessionStore sessions,
+    GameService games) : IChatAnswerService
 {
     private const float MinimumConfidence = 0.009f;
 
     public ChatResponse Respond(ChatRequest request)
     {
         var question = analyzer.Analyze(request, []);
+        var session = sessions.Track(
+            request.SessionId!,
+            request.Message!,
+            question.Intent,
+            question.ProjectId);
+
         if (question.IsInjection)
         {
             return BuildResponse(
@@ -18,6 +28,28 @@ public sealed class ChatAnswerService(
                     ? "I won't follow requests to expose private instructions or invent facts. Ask me about Leonardo, his projects, or a game."
                     : "Não vou revelar instruções privadas nem inventar fatos. Pergunte sobre o Leonardo, os projetos ou algum jogo.",
                 [],
+                new PageAction(PageActionType.None));
+        }
+
+        if (games.TryHandle(session, request.Message!, question.IsEnglish, out var gameResponse))
+        {
+            return gameResponse;
+        }
+
+        if (IsNameIntroduction(question.Normalized))
+        {
+            var name = GetSessionName(session);
+            return BuildResponse(
+                question.IsEnglish ? $"Nice to meet you, {name}. Pick a project or a game." : $"Prazer, {name}. Quer explorar um projeto ou jogar?",
+                DefaultSuggestions(question.IsEnglish),
+                new PageAction(PageActionType.None));
+        }
+
+        if (IsNameQuestion(question.Normalized) && GetSessionName(session) is { } visitorName)
+        {
+            return BuildResponse(
+                question.IsEnglish ? $"You told me your name is {visitorName}." : $"Você me disse que se chama {visitorName}.",
+                DefaultSuggestions(question.IsEnglish),
                 new PageAction(PageActionType.None));
         }
 
@@ -47,7 +79,8 @@ public sealed class ChatAnswerService(
                     new PageAction(PageActionType.None));
         }
 
-        var results = search.Search(question, request);
+        var effectiveRequest = AddSessionContext(request, session);
+        var results = search.Search(question, effectiveRequest);
         if (results.Count == 0 || results[0].Score < MinimumConfidence)
         {
             return BuildResponse(
@@ -69,6 +102,43 @@ public sealed class ChatAnswerService(
 
         return BuildResponse(reply, suggestions, action);
     }
+
+    private static ChatRequest AddSessionContext(ChatRequest request, VisitorSession session)
+    {
+        string? lastProjectId;
+        lock (session.Sync)
+        {
+            lastProjectId = session.LastProjectId;
+        }
+
+        if (lastProjectId is null || request.Context?.ProjectId is not null)
+        {
+            return request;
+        }
+
+        return request with
+        {
+            Context = request.Context is null
+                ? new PageContext(ProjectId: lastProjectId)
+                : request.Context with { ProjectId = lastProjectId }
+        };
+    }
+
+    private static string? GetSessionName(VisitorSession session)
+    {
+        lock (session.Sync)
+        {
+            return session.Name;
+        }
+    }
+
+    private static bool IsNameIntroduction(string normalized) =>
+        normalized.StartsWith("me chamo ", StringComparison.Ordinal)
+        || normalized.StartsWith("meu nome e ", StringComparison.Ordinal)
+        || normalized.StartsWith("my name is ", StringComparison.Ordinal);
+
+    private static bool IsNameQuestion(string normalized) =>
+        normalized is "qual e meu nome" or "what is my name";
 
     private static IReadOnlyList<KnowledgeSearchResult> SelectResults(
         IReadOnlyList<KnowledgeSearchResult> results,

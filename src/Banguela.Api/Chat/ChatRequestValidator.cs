@@ -6,18 +6,7 @@ public static class ChatRequestValidator
 {
     public static Dictionary<string, string[]> Validate(ChatRequest request)
     {
-        var errors = new Dictionary<string, string[]>();
-
-        AddErrorIf(
-            errors,
-            "sessionId",
-            string.IsNullOrWhiteSpace(request.SessionId),
-            "sessionId is required.");
-        AddErrorIf(
-            errors,
-            "sessionId",
-            request.SessionId?.Length > 128,
-            "sessionId must be 128 characters or fewer.");
+        var errors = ValidateSessionAndContext(request.SessionId, request.Context);
         AddErrorIf(
             errors,
             "message",
@@ -34,7 +23,24 @@ public static class ChatRequestValidator
             request.Locale?.Length > 16,
             "locale must be 16 characters or fewer.");
 
-        if (request.Context is { } context)
+        return errors;
+    }
+
+    public static Dictionary<string, string[]> ValidateSessionAndContext(string? sessionId, PageContext? context)
+    {
+        var errors = new Dictionary<string, string[]>();
+        AddErrorIf(
+            errors,
+            "sessionId",
+            string.IsNullOrWhiteSpace(sessionId),
+            "sessionId is required.");
+        AddErrorIf(
+            errors,
+            "sessionId",
+            sessionId?.Length > 128,
+            "sessionId must be 128 characters or fewer.");
+
+        if (context is not null)
         {
             AddErrorIf(errors, "context.section", context.Section?.Length > 64, "section must be 64 characters or fewer.");
             AddErrorIf(errors, "context.projectId", context.ProjectId?.Length > 64, "projectId must be 64 characters or fewer.");
