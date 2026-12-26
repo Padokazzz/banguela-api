@@ -1,0 +1,21 @@
+@Banguela.Api_HostAddress = http://localhost:8080
+
+GET {{Banguela.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+POST {{Banguela.Api_HostAddress}}/api/v1/chat
+Content-Type: application/json
+
+{
+  "sessionId": "anonymous-session",
+  "message": "oi",
+  "locale": "pt-BR",
+  "context": {
+    "section": "projetos",
+    "projectId": "fintrack",
+    "path": "/",
+    "referrer": "direct"
+  }
+}
