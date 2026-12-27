@@ -641,7 +641,7 @@ O `README.md` deste repositório também é prova de trabalho. Contar o problema
 
 ### Etapa 5 — Homelab e produção
 
-- [x] Workflow configurado para publicar `latest` e tag SHA no GHCR após testes/build da `main`, seguido de smoke test da imagem com teto de 192 MiB.
+- [x] Workflow publicou `latest` e tag SHA no GHCR após testes/build/formatação da `main`; smoke test do artefato passou com teto de 192 MiB.
 - [x] Compose de operação com volume persistente, loopback e script de atualização com healthcheck/rollback.
 - [ ] Copiar os arquivos para o homelab e configurar timer de atualização e alarme do supervisor.
 - [ ] Túnel público sem porta no roteador.
@@ -692,7 +692,7 @@ O `README.md` deste repositório também é prova de trabalho. Contar o problema
 - [x] Registro mínimo, retenção de 30 dias e limpeza automática
 - [ ] Aviso de contato/interesse real ao Leonardo (fila implementada; falta configurar o Telegram e confirmar entrega)
 - [x] CORS, limite de taxa e anti-abuso implementados; falta configurar a origem real do portfólio
-- [ ] Docker/GHCR/CI/CD operacionais no homelab (workflow e artefatos prontos; publicação GHCR e operação no servidor ainda precisam ser verificadas)
+- [ ] Docker/GHCR/CI/CD operacionais no homelab (publicação e smoke test do GHCR passaram; operação no servidor ainda precisa ser configurada)
 - [ ] Túnel público sem abrir porta do roteador
 - [ ] Monitoramento e backup configurados
 - [x] Testes de fatos, jogos, contrato, persistência e abuso passando
