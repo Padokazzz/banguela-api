@@ -1,15 +1,13 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using Microsoft.AspNetCore.Mvc.Testing;
-
 namespace Banguela.Api.Tests;
 
-public sealed class ChatContractTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class ChatContractTests : IClassFixture<TestWebApplicationFactory>
 {
     private readonly HttpClient _client;
 
-    public ChatContractTests(WebApplicationFactory<Program> factory)
+    public ChatContractTests(TestWebApplicationFactory factory)
     {
         _client = factory.CreateClient();
     }

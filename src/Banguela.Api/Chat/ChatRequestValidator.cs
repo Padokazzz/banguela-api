@@ -51,6 +51,17 @@ public static class ChatRequestValidator
         return errors;
     }
 
+    public static Dictionary<string, string[]> ValidateContactIntent(ContactIntentRequest request)
+    {
+        var errors = ValidateSessionAndContext(request.SessionId, null);
+        AddErrorIf(
+            errors,
+            "category",
+            request.Category is not ("job" or "project" or "partnership" or "general"),
+            "category must be job, project, partnership, or general.");
+        return errors;
+    }
+
     private static void AddErrorIf(
         IDictionary<string, string[]> errors,
         string key,

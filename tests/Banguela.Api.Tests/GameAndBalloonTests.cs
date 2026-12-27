@@ -1,16 +1,22 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using Microsoft.AspNetCore.Mvc.Testing;
+using Banguela.Api.Chat;
+using Banguela.Api.Data;
+using Banguela.Api.Games;
+using Banguela.Api.Rag;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Banguela.Api.Tests;
 
-public sealed class GameAndBalloonTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class GameAndBalloonTests : IClassFixture<TestWebApplicationFactory>
 {
+    private readonly TestWebApplicationFactory _factory;
     private readonly HttpClient _client;
 
-    public GameAndBalloonTests(WebApplicationFactory<Program> factory)
+    public GameAndBalloonTests(TestWebApplicationFactory factory)
     {
+        _factory = factory;
         _client = factory.CreateClient();
     }
 
@@ -89,6 +95,37 @@ public sealed class GameAndBalloonTests : IClassFixture<WebApplicationFactory<Pr
 
         Assert.Equal(3, finish.RootElement.GetProperty("game")
             .GetProperty("scores").GetProperty("stack-quiz").GetInt32());
+    }
+
+    [Fact]
+    public async Task Game_score_is_restored_from_sqlite_after_session_store_restart()
+    {
+        var sessionId = Guid.NewGuid().ToString("N");
+        using var start = await AskAsync(sessionId, "quiz de stack");
+        using var first = await AskAsync(sessionId, "React");
+        using var second = await AskAsync(sessionId, "RabbitMQ");
+        using var finish = await AskAsync(sessionId, "Flutter");
+
+        var repository = _factory.Services.GetRequiredService<IConversationStore>();
+        var restartedSessions = new SessionStore(repository);
+        var resumedSession = restartedSessions.Track(sessionId, "oi", QuestionIntent.General, null);
+
+        Assert.Equal(3, restartedSessions.GetGameScores(resumedSession)["stack-quiz"]);
+    }
+
+    [Fact]
+    public async Task Active_game_is_restored_from_sqlite_after_session_store_restart()
+    {
+        var sessionId = Guid.NewGuid().ToString("N");
+        using var start = await AskAsync(sessionId, "caso misterioso");
+
+        var repository = _factory.Services.GetRequiredService<IConversationStore>();
+        var restartedSessions = new SessionStore(repository);
+        var resumedSession = restartedSessions.Track(sessionId, "oi", QuestionIntent.General, null);
+        var restartedGames = new GameService(restartedSessions);
+
+        Assert.True(restartedGames.TryHandle(resumedSession, "aquário", false, out var result));
+        Assert.Equal("completed", result.Game!.Value.GetProperty("status").GetString());
     }
 
     [Fact]

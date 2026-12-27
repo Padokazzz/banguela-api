@@ -19,3 +19,26 @@ Content-Type: application/json
     "referrer": "direct"
   }
 }
+
+###
+
+POST {{Banguela.Api_HostAddress}}/api/v1/balloon
+Content-Type: application/json
+
+{
+  "sessionId": "anonymous-session",
+  "context": {
+    "section": "projetos",
+    "projectId": "fintrack"
+  }
+}
+
+###
+
+POST {{Banguela.Api_HostAddress}}/api/v1/contact-intent
+Content-Type: application/json
+
+{
+  "sessionId": "anonymous-session",
+  "category": "job"
+}

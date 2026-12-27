@@ -2,17 +2,16 @@ using System.Text.Json;
 using Banguela.Api.Contracts;
 using Banguela.Api.Knowledge;
 using Banguela.Api.Rag;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Banguela.Api.Tests;
 
-public sealed class KnowledgeEvaluationTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class KnowledgeEvaluationTests : IClassFixture<TestWebApplicationFactory>
 {
     private readonly QuestionAnalyzer _analyzer;
     private readonly HybridKnowledgeSearch _search;
 
-    public KnowledgeEvaluationTests(WebApplicationFactory<Program> factory)
+    public KnowledgeEvaluationTests(TestWebApplicationFactory factory)
     {
         _analyzer = factory.Services.GetRequiredService<QuestionAnalyzer>();
         _search = factory.Services.GetRequiredService<HybridKnowledgeSearch>();

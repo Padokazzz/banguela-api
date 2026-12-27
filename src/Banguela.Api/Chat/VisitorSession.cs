@@ -6,6 +6,7 @@ public sealed class VisitorSession(string id, DateTimeOffset now)
 {
     internal object Sync { get; } = new();
     internal string Id { get; } = id;
+    internal DateTimeOffset CreatedAt { get; set; } = now;
     internal DateTimeOffset LastActivity { get; set; } = now;
     internal string? Name { get; set; }
     internal string? LastTopic { get; set; }

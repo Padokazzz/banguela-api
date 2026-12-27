@@ -43,6 +43,7 @@ public sealed class GameService(SessionStore sessions)
                 }
 
                 response = PlayTurn(session, activeGame, normalized, isEnglish);
+                sessions.Persist(session);
                 return true;
             }
 
@@ -53,6 +54,7 @@ public sealed class GameService(SessionStore sessions)
             {
                 session.ActiveGame = StartGame(requestedGame.Id, isEnglish);
                 response = Build(session, session.ActiveGame.Prompt, session.ActiveGame, isEnglish);
+                sessions.Persist(session);
                 return true;
             }
 

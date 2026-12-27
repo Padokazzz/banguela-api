@@ -522,9 +522,9 @@ Guardar somente o necessário para:
 
 Retenção inicial sugerida:
 
-- Mensagens: 30 dias.
-- Eventos agregados: sem texto livre quando possível.
-- Intenção de contato: até o Leonardo resolver, depois apagar ou anonimizar.
+- Sessões e estado/placar de jogos: expiram após 30 minutos sem atividade.
+- Eventos agregados: 30 dias, sem texto livre.
+- Intenção de contato: 30 dias, somente categoria e hash anônimo de sessão; remover mesmo se a entrega ainda estiver pendente.
 - Logs técnicos: rotação curta, sem segredo e sem dado sensível.
 
 Criar rotina de limpeza. Não acumular conversa para sempre porque o banco é pequeno.
@@ -632,20 +632,21 @@ O `README.md` deste repositório também é prova de trabalho. Contar o problema
 
 ### Etapa 4 — Registro, contato e anti-abuso
 
-- SQLite, retenção e limpeza.
-- Registro de conversa e eventos.
-- Intenção de contato com aviso ao Leonardo.
-- CORS, limite de taxa, limite de tamanho e bloqueio de extração.
-- Testes de abuso e erro.
+- [x] SQLite para sessões, jogo ativo, placar, eventos mínimos e fila de contato.
+- [x] Retenção de 30 dias e limpeza automática; texto livre não é persistido.
+- [x] Intenção de contato classificada e integração Telegram com fila/retry.
+- [x] CORS por allowlist, limites por sessão/IP, corpo HTTP limitado a 16 KiB e bloqueio de extração.
+- [x] Testes de persistência, retenção, CORS, rajada, contato e prompt injection.
+- [ ] Configurar o domínio real do portfólio e as credenciais Telegram no ambiente seguro do homelab.
 
 ### Etapa 5 — Homelab e produção
 
 - CI/CD com testes, build e GHCR.
 - Compose no homelab, volume, healthcheck, timer de atualização e rollback.
-- Túnel público sem porta no roteador.
-- Monitoramento no Uptime Kuma.
-- Widget do portfólio chamando a API com fallback local.
-- Teste real: desligar a API e confirmar que o chat continua pelo fallback.
+- [ ] Túnel público sem porta no roteador.
+- [ ] Monitoramento no Uptime Kuma.
+- [ ] Widget do portfólio chamando a API com fallback local.
+- [ ] Teste real: desligar a API e confirmar que o chat continua pelo fallback.
 
 ### Etapa 6 — Evolução opcional
 
@@ -687,13 +688,13 @@ O `README.md` deste repositório também é prova de trabalho. Contar o problema
 - [x] Sugestões contextuais e ações na página funcionando
 - [x] Sete jogos com estado e placar
 - [ ] Fallback local quando a API cai ou demora
-- [ ] Registro mínimo, retenção curta e limpeza automática
-- [ ] Aviso de contato/interesse real ao Leonardo
-- [ ] CORS, limite de taxa e anti-abuso ativos
+- [x] Registro mínimo, retenção de 30 dias e limpeza automática
+- [ ] Aviso de contato/interesse real ao Leonardo (fila implementada; falta configurar o Telegram e confirmar entrega)
+- [x] CORS, limite de taxa e anti-abuso implementados; falta configurar a origem real do portfólio
 - [ ] Docker/GHCR/CI/CD iguais ao padrão do homelab
 - [ ] Túnel público sem abrir porta do roteador
 - [ ] Monitoramento e backup configurados
-- [x] Testes de fatos, jogos, contrato e bloqueio de prompt injection passando
+- [x] Testes de fatos, jogos, contrato, persistência e abuso passando
 - [x] README contando o projeto como prova de trabalho
 
 ## 18. Prompt inicial para o agente implementador

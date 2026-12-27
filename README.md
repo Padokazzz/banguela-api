@@ -6,7 +6,7 @@ O Banguela é uma homenagem, não um mascote genérico. A história completa per
 
 ## Estado atual
 
-As Etapas 1–3 entregam a fundação do contrato HTTP v1, o conhecimento curado com RAG local e os jogos com memória curta por sessão. A busca usa FTS5 + vetores esparsos de n-gramas; respostas são ancoradas em fatos aprovados, toleram acentos/typos e se abstêm quando falta fonte. Os sete jogos mantêm placar por sessão; balões são curados e filtrados para uso público. Persistência, retenção, aviso de contato e controles de abuso ainda estão pendentes.
+As Etapas 1–4 entregam o contrato HTTP v1, RAG local, sete jogos, sessões persistentes e controles de abuso. A busca usa FTS5 + vetores esparsos de n-gramas; respostas são ancoradas em fatos aprovados e se abstêm quando falta fonte. SQLite guarda apenas metadados de intenção, estado/placar dos jogos e contatos, sem texto livre; sessões expiram após 30 minutos e eventos/contatos após 30 dias. CORS é negado por padrão, com limites por sessão e IP. A fila de aviso pelo Telegram está implementada, mas só envia após configurar as credenciais no ambiente.
 
 ## Stack
 
@@ -33,6 +33,8 @@ curl --fail http://localhost:8080/api/v1/chat \
   -d '{"sessionId":"anonymous-session","message":"oi","locale":"pt-BR"}'
 ```
 
+Por padrão, o SQLite local fica em `data/banguela.db` relativo à pasta de saída da API. Configure `BANGUELA_DB_PATH` para escolher outro caminho persistente.
+
 ## Validar
 
 ```sh
@@ -43,10 +45,14 @@ dotnet build Banguela.slnx --configuration Release --no-restore
 Executar em Docker, disponível apenas no loopback por padrão:
 
 ```sh
+cp .env.example .env
+# Edite BANGUELA_ALLOWED_ORIGINS com a origem real do portfólio.
 docker compose up --build
 ```
 
-O container expõe `/health` como healthcheck e tem limite inicial de memória de 192 MiB. O Compose local não configura túnel, publicação de porta pública ou credenciais.
+O container expõe `/health` como healthcheck, grava SQLite no volume `banguela-data` e tem limite inicial de memória de 192 MiB. O Compose local não configura túnel nem publica porta fora do loopback. Configure endereços confiáveis do proxy em `BANGUELA_TRUSTED_PROXIES`; sem isso, requisições encaminhadas compartilham o IP observado pela API.
+
+Para habilitar avisos, configure `BANGUELA_TELEGRAM_BOT_TOKEN` e `BANGUELA_TELEGRAM_CHAT_ID` no cofre/ambiente do servidor. Não grave credenciais no repositório nem as envie no chat. Sem ambas as variáveis, a API mantém a intenção na fila por até 30 dias e responde `pendingConfiguration`.
 
 ## Contrato e documentação
 
@@ -57,4 +63,4 @@ O container expõe `/health` como healthcheck e tem limite inicial de memória d
 
 ## Próximas etapas
 
-O roadmap detalhado está em `BANGUELA-API.md`. A Etapa 4 adicionará persistência, retenção e anti-abuso; a Etapa 5 cobrirá publicação e operação no homelab. Essas etapas ainda não representam um deploy em produção. O RAG atual usa vetores esparsos determinísticos para preservar o limite de memória; não é um embedding neural e não substitui um benchmark no homelab. Nenhuma conversa ou informação de visitante é usada para ensinar o bot automaticamente.
+O roadmap detalhado está em `BANGUELA-API.md`. A Etapa 5 ainda precisa configurar publicação GHCR, atualização/rollback, túnel, monitoramento, backup verificado e integração do widget com fallback. Não há deploy no homelab. O RAG usa vetores esparsos determinísticos para preservar o limite de memória; não é um embedding neural e não substitui um benchmark no homelab. Nenhuma conversa ou informação de visitante é usada para ensinar o bot automaticamente.

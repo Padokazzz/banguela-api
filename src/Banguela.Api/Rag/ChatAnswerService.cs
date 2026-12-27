@@ -1,5 +1,7 @@
 using Banguela.Api.Chat;
+using Banguela.Api.Contact;
 using Banguela.Api.Contracts;
+using Banguela.Api.Data;
 using Banguela.Api.Games;
 
 namespace Banguela.Api.Rag;
@@ -8,13 +10,28 @@ public sealed class ChatAnswerService(
     QuestionAnalyzer analyzer,
     HybridKnowledgeSearch search,
     SessionStore sessions,
-    GameService games) : IChatAnswerService
+    GameService games,
+    IConversationStore conversationStore,
+    IContactIntentService contactIntents) : IChatAnswerService
 {
     private const float MinimumConfidence = 0.009f;
 
     public ChatResponse Respond(ChatRequest request)
     {
         var question = analyzer.Analyze(request, []);
+        var now = DateTimeOffset.UtcNow;
+        var sessionHash = SessionKeyHasher.Hash(request.SessionId!);
+        conversationStore.RecordChatEvent(
+            sessionHash,
+            question.Intent.ToString(),
+            question.ProjectId,
+            question.IsInjection,
+            now);
+        if (question.Intent == QuestionIntent.Contact)
+        {
+            contactIntents.Enqueue(request.SessionId!, ContactCategory(question.Normalized));
+        }
+
         var session = sessions.Track(
             request.SessionId!,
             request.Message!,
@@ -136,6 +153,21 @@ public sealed class ChatAnswerService(
         normalized.StartsWith("me chamo ", StringComparison.Ordinal)
         || normalized.StartsWith("meu nome e ", StringComparison.Ordinal)
         || normalized.StartsWith("my name is ", StringComparison.Ordinal);
+
+    private static string ContactCategory(string normalized) =>
+        normalized.Contains("vaga", StringComparison.Ordinal)
+        || normalized.Contains("entrevista", StringComparison.Ordinal)
+        || normalized.Contains("job", StringComparison.Ordinal)
+        || normalized.Contains("interview", StringComparison.Ordinal)
+            ? "job"
+            : normalized.Contains("orcamento", StringComparison.Ordinal)
+              || normalized.Contains("projeto", StringComparison.Ordinal)
+              || normalized.Contains("budget", StringComparison.Ordinal)
+                ? "project"
+                : normalized.Contains("parceria", StringComparison.Ordinal)
+                  || normalized.Contains("partnership", StringComparison.Ordinal)
+                    ? "partnership"
+                    : "general";
 
     private static bool IsNameQuestion(string normalized) =>
         normalized is "qual e meu nome" or "what is my name";

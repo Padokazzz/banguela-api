@@ -4,7 +4,7 @@ O caminho `/api/v1` identifica a versão do contrato consumido pelo widget. Muda
 
 ## `GET /health`
 
-Verificação pública, sem dependência de banco e sem informações internas:
+Verificação pública do processo; o endpoint não consulta o banco nem expõe informações internas:
 
 ```json
 {
@@ -34,7 +34,9 @@ Verificação pública, sem dependência de banco e sem informações internas:
 }
 ```
 
-`sessionId` é obrigatório e limitado a 128 caracteres. `message` é obrigatório e limitado a 500 caracteres. `locale` e `context` são opcionais; os campos textuais do contexto têm limites individuais. A sessão deve ser anônima; não envie dados de formulário, credenciais ou outros dados sensíveis. Na Etapa 3, a memória de sessão é volátil, expira após 30 minutos sem atividade e não sobrevive à reinicialização da API.
+`sessionId` é obrigatório e limitado a 128 caracteres. `message` é obrigatório e limitado a 500 caracteres. `locale` e `context` são opcionais; os campos textuais do contexto têm limites individuais. A sessão deve ser anônima; não envie dados de formulário, credenciais ou outros dados sensíveis. A sessão, o jogo ativo e o placar persistem em SQLite; sessões expiram após 30 minutos sem atividade. O nome voluntariamente informado fica apenas em memória e não é armazenado. Eventos guardam intenção, projeto, horário e hash da sessão, nunca o texto da mensagem; os registros são apagados após 30 dias.
+
+O limite do corpo HTTP é 16 KiB. A API aceita até 20 requisições por sessão e 60 por endereço IP por minuto; respostas excedentes são `429 Too Many Requests` com `Retry-After`. O endereço IP encaminhado por proxy só é considerado quando o proxy consta em `BANGUELA_TRUSTED_PROXIES`. CORS é negado por padrão e aceita somente origens HTTPS/HTTP explicitamente listadas em `BANGUELA_ALLOWED_ORIGINS`.
 
 ### Saída
 
@@ -96,3 +98,26 @@ Recebe `sessionId` e contexto de página opcional, com os mesmos limites de sess
 ```
 
 O widget continua responsável pelo ritmo, visibilidade, pausa e fallback local dos balões.
+
+## `POST /api/v1/contact-intent`
+
+O widget pode registrar interesse real sem enviar texto livre ou dados pessoais:
+
+```json
+{
+  "sessionId": "anonymous-session",
+  "category": "job"
+}
+```
+
+`category` aceita `job`, `project`, `partnership` ou `general`. A resposta é `202 Accepted`:
+
+```json
+{
+  "id": 42,
+  "notificationStatus": "pendingConfiguration",
+  "createdAt": "2026-12-26T18:00:00+00:00"
+}
+```
+
+Quando `BANGUELA_TELEGRAM_BOT_TOKEN` e `BANGUELA_TELEGRAM_CHAT_ID` estiverem configurados juntos, o evento entra na fila de entrega do Telegram e a resposta informa `queued`. Sem essas variáveis, informa `pendingConfiguration`: o evento fica salvo por até 30 dias, sem alegar que o aviso foi enviado. A entrega repete falhas transitórias com backoff e não inclui mensagem, nome, e-mail ou identificador de sessão no aviso.
