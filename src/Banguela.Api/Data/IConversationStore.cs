@@ -21,7 +21,7 @@ public interface IConversationStore
         bool blockedAsInjection,
         DateTimeOffset createdAt);
 
-    long CreateContactIntent(
+    ContactIntentReceipt CreateContactIntent(
         string sessionHash,
         string category,
         bool notifierConfigured,
@@ -46,6 +46,8 @@ public sealed record SessionSnapshot(
     IReadOnlyList<string> SeenProjects);
 
 public sealed record PendingContactIntent(long Id, string Category, DateTimeOffset CreatedAt, int AttemptCount);
+
+public sealed record ContactIntentReceipt(long Id, string DeliveryStatus, DateTimeOffset CreatedAt);
 
 public sealed record StoredGameState(
     string Id,

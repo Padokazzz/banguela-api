@@ -120,4 +120,6 @@ O widget pode registrar interesse real sem enviar texto livre ou dados pessoais:
 }
 ```
 
+O endpoint deduplica a mesma categoria para a mesma sessão durante 30 minutos; assim, a detecção automática pelo chat e o envio explícito do widget não geram alertas duplicados.
+
 Quando `BANGUELA_TELEGRAM_BOT_TOKEN` e `BANGUELA_TELEGRAM_CHAT_ID` estiverem configurados juntos, o evento entra na fila de entrega do Telegram e a resposta informa `queued`. Sem essas variáveis, informa `pendingConfiguration`: o evento fica salvo por até 30 dias, sem alegar que o aviso foi enviado. A entrega repete falhas transitórias com backoff e não inclui mensagem, nome, e-mail ou identificador de sessão no aviso.

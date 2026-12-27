@@ -257,7 +257,7 @@ public sealed class SqliteConversationStore : IConversationStore, IDisposable
         }
     }
 
-    public long CreateContactIntent(
+    public ContactIntentReceipt CreateContactIntent(
         string sessionHash,
         string category,
         bool notifierConfigured,
@@ -265,6 +265,33 @@ public sealed class SqliteConversationStore : IConversationStore, IDisposable
     {
         lock (_sync)
         {
+            using (var existing = _connection.CreateCommand())
+            {
+                existing.CommandText = """
+                    SELECT id, delivery_status, created_at
+                    FROM contact_intents
+                    WHERE session_hash = $session_hash
+                        AND category = $category
+                        AND delivery_status IN ('pending', 'pending_configuration', 'sent')
+                        AND created_at >= $deduplication_cutoff
+                    ORDER BY id DESC
+                    LIMIT 1;
+                    """;
+                existing.Parameters.AddWithValue("$session_hash", sessionHash);
+                existing.Parameters.AddWithValue("$category", category);
+                existing.Parameters.AddWithValue(
+                    "$deduplication_cutoff",
+                    FormatDate(createdAt.AddMinutes(-30)));
+                using var reader = existing.ExecuteReader();
+                if (reader.Read())
+                {
+                    return new ContactIntentReceipt(
+                        reader.GetInt64(0),
+                        reader.GetString(1),
+                        ParseDate(reader.GetString(2)));
+                }
+            }
+
             using var command = _connection.CreateCommand();
             command.CommandText = """
                 INSERT INTO contact_intents (
@@ -282,7 +309,10 @@ public sealed class SqliteConversationStore : IConversationStore, IDisposable
                 "$delivery_status",
                 notifierConfigured ? "pending" : "pending_configuration");
             command.Parameters.AddWithValue("$next_attempt_at", FormatDate(createdAt));
-            return (long)command.ExecuteScalar()!;
+            return new ContactIntentReceipt(
+                (long)command.ExecuteScalar()!,
+                notifierConfigured ? "pending" : "pending_configuration",
+                createdAt);
         }
     }
 

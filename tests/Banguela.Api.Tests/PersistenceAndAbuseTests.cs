@@ -91,6 +91,42 @@ public sealed class PersistenceAndAbuseTests : IClassFixture<TestWebApplicationF
     }
 
     [Fact]
+    public async Task Chat_detection_and_explicit_widget_intent_are_deduplicated()
+    {
+        var sessionId = Guid.NewGuid().ToString("N");
+        using var chatResponse = await _client.PostAsJsonAsync("/api/v1/chat", new
+        {
+            sessionId,
+            message = "Estou procurando uma vaga.",
+            locale = "pt-BR"
+        });
+        Assert.Equal(HttpStatusCode.OK, chatResponse.StatusCode);
+
+        using var intentResponse = await _client.PostAsJsonAsync("/api/v1/contact-intent", new
+        {
+            sessionId,
+            category = "job"
+        });
+        Assert.Equal(HttpStatusCode.Accepted, intentResponse.StatusCode);
+        using var intent = JsonDocument.Parse(await intentResponse.Content.ReadAsStringAsync());
+
+        using var connection = OpenDatabase();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT id, COUNT(*)
+            FROM contact_intents
+            WHERE session_hash = $session_hash
+            GROUP BY session_hash;
+            """;
+        command.Parameters.AddWithValue("$session_hash", SessionKeyHasher.Hash(sessionId));
+        using var reader = command.ExecuteReader();
+
+        Assert.True(reader.Read());
+        Assert.Equal(intent.RootElement.GetProperty("id").GetInt64(), reader.GetInt64(0));
+        Assert.Equal(1, reader.GetInt32(1));
+    }
+
+    [Fact]
     public async Task Chat_persists_only_metadata_not_the_visitor_message()
     {
         var sessionId = Guid.NewGuid().ToString("N");

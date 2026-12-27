@@ -11,15 +11,21 @@ public sealed class ContactIntentService(
     public ContactIntentResponse Enqueue(string sessionId, string category)
     {
         var createdAt = DateTimeOffset.UtcNow;
-        var id = conversationStore.CreateContactIntent(
+        var receipt = conversationStore.CreateContactIntent(
             SessionKeyHasher.Hash(sessionId),
             category,
             notifier.IsConfigured,
             createdAt);
 
         return new ContactIntentResponse(
-            id,
-            notifier.IsConfigured ? "queued" : "pendingConfiguration",
-            createdAt);
+            receipt.Id,
+            receipt.DeliveryStatus switch
+            {
+                "pending_configuration" => "pendingConfiguration",
+                "sent" => "sent",
+                "failed" => "failed",
+                _ => "queued"
+            },
+            receipt.CreatedAt);
     }
 }
