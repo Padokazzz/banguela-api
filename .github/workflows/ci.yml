@@ -29,3 +29,90 @@ jobs:
 
       - name: Build
         run: dotnet build Banguela.slnx --configuration Release --no-restore
+
+      - name: Verify formatting
+        run: dotnet format Banguela.slnx --verify-no-changes --no-restore
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest
+            type=sha,format=short
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        id: publish_image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test published image
+        env:
+          IMAGE: ghcr.io/padokazzz/banguela-api@${{ steps.publish_image.outputs.digest }}
+        run: |
+          set -euo pipefail
+          docker volume create banguela-smoke-data >/dev/null
+          cleanup() {
+            docker rm --force banguela-smoke >/dev/null 2>&1 || true
+            docker volume rm banguela-smoke-data >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
+          docker pull "$IMAGE"
+          docker run --detach --name banguela-smoke \
+            --memory 192m \
+            --publish 127.0.0.1:18080:8080 \
+            --mount source=banguela-smoke-data,target=/app/data \
+            --env BANGUELA_DB_PATH=/app/data/banguela.db \
+            --env BANGUELA_ALLOWED_ORIGINS=https://portfolio.example \
+            "$IMAGE"
+
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:18080/health >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent --show-error http://127.0.0.1:18080/health
+          curl --fail --silent --show-error http://127.0.0.1:18080/api/v1/chat \
+            --header 'Content-Type: application/json' \
+            --data '{"sessionId":"ci-smoke","message":"quiz de stack","locale":"pt-BR"}'
+          curl --fail --silent --show-error http://127.0.0.1:18080/api/v1/balloon \
+            --header 'Content-Type: application/json' \
+            --data '{"sessionId":"ci-smoke","context":{"projectId":"fintrack"}}'
+          curl --fail --silent --show-error http://127.0.0.1:18080/api/v1/contact-intent \
+            --header 'Content-Type: application/json' \
+            --data '{"sessionId":"ci-smoke","category":"job"}'
+
+          memory_limit=$(docker inspect --format '{{.HostConfig.Memory}}' banguela-smoke)
+          test "$memory_limit" -eq 201326592
+          docker stats --no-stream --format '{{.MemUsage}}' banguela-smoke

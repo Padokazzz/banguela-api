@@ -1,0 +1,19 @@
+services:
+  banguela-api:
+    image: ${BANGUELA_IMAGE:-ghcr.io/padokazzz/banguela-api:latest}
+    container_name: banguela-api
+    ports:
+      - "127.0.0.1:8080:8080"
+    mem_limit: 192m
+    restart: unless-stopped
+    environment:
+      BANGUELA_DB_PATH: /app/data/banguela.db
+      BANGUELA_ALLOWED_ORIGINS: ${BANGUELA_ALLOWED_ORIGINS:?Set the portfolio HTTPS origin}
+      BANGUELA_TRUSTED_PROXIES: ${BANGUELA_TRUSTED_PROXIES:-}
+      BANGUELA_TELEGRAM_BOT_TOKEN: ${BANGUELA_TELEGRAM_BOT_TOKEN:-}
+      BANGUELA_TELEGRAM_CHAT_ID: ${BANGUELA_TELEGRAM_CHAT_ID:-}
+    volumes:
+      - banguela-data:/app/data
+
+volumes:
+  banguela-data:
