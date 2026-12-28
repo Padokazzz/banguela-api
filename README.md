@@ -1,5 +1,7 @@
 # Banguela API
 
+<p align="center"><img src="docs/images/banguela.webp" alt="Banguela, gato preto anfitrião do portfólio de Leonardo Padilha Kawashaki" width="320"></p>
+
 O cérebro do Banguela, o gato anfitrião do portfólio de Leonardo Padilha Kawashaki. Este repositório mantém a API, a base de conhecimento, os jogos e a memória curta. O widget, o site e as demos ficam no repositório do portfólio.
 
 O Banguela é uma homenagem, não um mascote genérico. A história completa permanece dentro da conversa e não deve ser publicada na página do portfólio.
