@@ -65,6 +65,20 @@ public sealed class KnowledgeEvaluationTests : IClassFixture<TestWebApplicationF
     }
 
     [Fact]
+    public void Chat_only_chunks_are_available_only_for_story_questions()
+    {
+        var projectQuestion = _analyzer.Analyze(
+            new ChatRequest("evaluation-session", "Como funciona o projeto do Banguela?", "pt-BR"),
+            []);
+        var storyQuestion = _analyzer.Analyze(
+            new ChatRequest("evaluation-session", "Me conta a história do Banguela.", "pt-BR"),
+            []);
+
+        Assert.DoesNotContain(projectQuestion.AllowedChunks, chunk => chunk.Visibility == "chat-only");
+        Assert.Contains(storyQuestion.AllowedChunks, chunk => chunk.Id == "story:rescue");
+    }
+
+    [Fact]
     public void Repository_chunks_are_public_allowlisted_and_commit_pinned()
     {
         var allowlistPath = Path.Combine(AppContext.BaseDirectory, "knowledge", "github", "allowlist.json");
@@ -76,15 +90,27 @@ public sealed class KnowledgeEvaluationTests : IClassFixture<TestWebApplicationF
         var repositoryChunks = _knowledgeBase.Chunks
             .Where(chunk => chunk.Trust == "public-repository")
             .ToArray();
+        var denylistPath = Path.Combine(AppContext.BaseDirectory, "knowledge", "github", "denylist.json");
+        using var denylistDocument = JsonDocument.Parse(File.ReadAllText(denylistPath));
+        var maximumCodeChunks = denylistDocument.RootElement.GetProperty("maxCodeChunksTotal").GetInt32();
 
         Assert.NotEmpty(repositoryChunks);
+        Assert.True(
+            repositoryChunks.Count(chunk => chunk.Type == "github-code") <= maximumCodeChunks,
+            $"Expected no more than {maximumCodeChunks} public code chunks.");
         foreach (var chunk in repositoryChunks)
         {
             Assert.Contains(chunk.Repository, allowedRepositories);
-            Assert.Equal("github-doc", chunk.Type);
+            Assert.Contains(chunk.Type, new[] { "github-doc", "github-code" });
             Assert.Equal("chat-and-page", chunk.Visibility);
             Assert.Matches("^[a-f0-9]{40}$", chunk.CommitSha!);
             Assert.StartsWith($"https://github.com/{chunk.Repository}/blob/{chunk.CommitSha}/", chunk.PublicUrl);
+            Assert.False(string.IsNullOrWhiteSpace(chunk.Symbol));
+            if (chunk.Type == "github-code")
+            {
+                Assert.True(chunk.LineNumber > 0);
+                Assert.False(string.IsNullOrWhiteSpace(chunk.Language));
+            }
         }
     }
 

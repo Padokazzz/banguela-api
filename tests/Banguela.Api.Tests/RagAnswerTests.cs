@@ -94,6 +94,23 @@ public sealed class RagAnswerTests : IClassFixture<TestWebApplicationFactory>
     }
 
     [Fact]
+    public async Task Chat_cites_public_code_symbols_for_specific_source_questions()
+    {
+        var response = await AskAsync("Onde está definido TechStack no Portfolio?");
+
+        Assert.Contains("TechStack", response.Reply, StringComparison.Ordinal);
+        Assert.Contains(
+            "https://github.com/Padokazzz/Portfolio/blob/",
+            response.Reply,
+            StringComparison.Ordinal);
+        Assert.Contains(
+            "src/components/sections/tech-stack.tsx#L",
+            response.Reply,
+            StringComparison.Ordinal);
+        Assert.DoesNotContain("Fonte pública:", response.Reply, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Chat_detects_english_explanation_without_locale_hint()
     {
         var response = await AskAsync("Explain Docker and give an example.");

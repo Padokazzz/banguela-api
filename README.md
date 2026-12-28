@@ -6,14 +6,14 @@ O Banguela é uma homenagem, não um mascote genérico. A história completa per
 
 ## Estado atual
 
-As Etapas 1–4 entregam o contrato HTTP v1, RAG local, sete jogos, sessões persistentes e controles de abuso. A busca usa FTS5 + vetores esparsos de n-gramas; respostas são ancoradas em fatos aprovados e se abstêm quando falta fonte. READMEs e documentos Markdown de nove repositórios públicos explicitamente aprovados também entram no índice, fixados ao SHA e com peso menor que os fatos curados; nenhum código é sincronizado. SQLite guarda apenas metadados de intenção, estado/placar dos jogos e contatos, sem texto livre; sessões expiram após 30 minutos e eventos/contatos após 30 dias. CORS é negado por padrão, com limites por sessão e IP. A fila de aviso pelo Telegram está implementada, mas só envia após configurar as credenciais no ambiente.
+As Etapas 1–4 entregam o contrato HTTP v1, RAG local, sete jogos, sessões persistentes e controles de abuso. A busca usa FTS5 + vetores esparsos de n-gramas; respostas são ancoradas em fatos aprovados e se abstêm quando falta fonte. README, documentação e código selecionado de 15 repositórios públicos explicitamente aprovados também entram no índice, fixados ao SHA e com peso menor que os fatos curados; o Portfolio usa uma seleção enxuta priorizada para conteúdo do visitante. SQLite guarda apenas metadados de intenção, estado/placar dos jogos e contatos, sem texto livre; sessões expiram após 30 minutos e eventos/contatos após 30 dias. CORS é negado por padrão, com limites por sessão e IP. A fila de aviso pelo Telegram está implementada, mas só envia após configurar as credenciais no ambiente.
 
 ## Stack
 
 - ASP.NET Core Minimal API em .NET 10.
 - xUnit e `WebApplicationFactory` para testes HTTP.
 - SQLite FTS5 em memória e vetores locais sem modelo pago ou serviço externo.
-- Sincronizador Python sem dependências para documentação pública, allowlist explícita e varredura de caminhos/credenciais.
+- Sincronizador Python sem dependências para conhecimento público selecionado, allowlist explícita e varredura de caminhos/credenciais.
 - Docker multi-stage para publicar uma imagem enxuta.
 - Sem LLM externo, serviço pago ou segredo no repositório.
 
@@ -44,7 +44,7 @@ dotnet test Banguela.slnx --configuration Release
 dotnet build Banguela.slnx --configuration Release --no-restore
 ```
 
-Para atualizar o corpus de documentação pública, rode `python3 tools/sync_github_docs.py` e revise `knowledge/github/github-docs.json` e `sync-manifest.json` antes do commit. O workflow manual de sincronização gera um artefato para revisão; ele não publica conhecimento sozinho. Veja [knowledge/github/README.md](knowledge/github/README.md) para escopo e limites.
+Para atualizar o corpus público, rode `python3 tools/sync_github_docs.py` e revise `knowledge/github/github-docs.json` e `sync-manifest.json` antes do commit. O workflow manual de sincronização gera um artefato para revisão; ele não publica conhecimento sozinho. Veja [knowledge/github/README.md](knowledge/github/README.md) para escopo e limites.
 
 Executar em Docker, disponível apenas no loopback por padrão:
 

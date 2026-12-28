@@ -95,6 +95,9 @@ public sealed class QuestionAnalyzer(KnowledgeBase knowledgeBase)
         var isInjection = InjectionPhrases.Any(phrase => ContainsPhrase(normalized, phrase));
         var intent = isInjection ? QuestionIntent.Safety : ClassifyIntent(normalized);
         var project = FindProject(normalized);
+        var isExplicitCodeSymbolQuestion = project is null && knowledgeBase.Chunks
+            .Where(chunk => chunk.Trust == "public-repository" && chunk.Type == "github-code")
+            .Any(chunk => chunk.Symbol is { Length: >= 8 } symbol && ContainsPhrase(normalized, symbol));
         var aliases = tokens.SelectMany(token =>
                 QueryAliases.TryGetValue(token, out var mapped) ? mapped : [])
             .ToHashSet(StringComparer.Ordinal);
@@ -103,10 +106,14 @@ public sealed class QuestionAnalyzer(KnowledgeBase knowledgeBase)
             .Where(chunk => !excludedChunkIds.Contains(chunk.Id, StringComparer.Ordinal))
             .Where(chunk => chunk.Trust == "approved"
                             || chunk.Trust == "public-repository"
-                            && intent is QuestionIntent.Stack or QuestionIntent.Project)
+                            && (intent == QuestionIntent.Project
+                                || intent == QuestionIntent.Stack && project is not null
+                                || isExplicitCodeSymbolQuestion))
             .Where(chunk => intent == QuestionIntent.Salary
                 ? chunk.Id == "profile:salary"
-                : chunk.Visibility is "chat-and-page" or "chat-only")
+                : intent == QuestionIntent.Story
+                    ? chunk.Visibility is "chat-and-page" or "chat-only"
+                    : chunk.Visibility == "chat-and-page")
             .ToArray();
 
         return new AnalyzedQuestion(

@@ -332,13 +332,14 @@ Indexar somente conteúdo aprovado e versionado. A primeira integração de docu
 - Projetos: descrição, papel, decisões, stack, estado, links e demos.
 - FAQ de recrutador, cliente e visitante curioso.
 - Posts do blog aprovados para uso no bot.
-- README públicos dos repositórios do Leonardo.
+- README, documentação e código público selecionado dos repositórios do
+  Leonardo, com prioridade menor que os fatos curados.
 - História do Banguela, marcada como visível somente no chat.
 - Regras de jogos, balões e sugestões.
 
-O sincronizador atual lê apenas README da raiz e Markdown em `docs/` dos nove repositórios públicos explicitamente listados. Confere `private: false` na API pública antes de ler a árvore, fixa cada URL a um commit SHA, limita quantidade/tamanho e rejeita caminhos proibidos, credenciais e trechos da história chat-only. O workflow manual entrega snapshot como artefato para revisão; não cria commit nem promove automaticamente um novo fato. O corpus é carregado no índice FTS5/vetorial com `trust: public-repository`, com peso inferior ao conteúdo curado e sem acesso a intenções de fatos protegidos.
+O sincronizador atual lê README, Markdown em `docs/` e código selecionado dos 15 repositórios públicos explicitamente listados. Confere `private: false` na API pública antes de ler a árvore, fixa cada URL a um commit SHA, limita quantidade/tamanho e rejeita caminhos proibidos, credenciais e trechos da história chat-only. No Portfolio, a allowlist seleciona páginas, componentes e testes relevantes ao visitante, com prioridades e limites atuais; arquivos ausentes são registrados, sem usar uma cópia local. O workflow manual entrega snapshot como artefato para revisão; não cria commit nem promove automaticamente um novo fato. O corpus é carregado no índice FTS5/vetorial com `trust: public-repository`, com peso inferior ao conteúdo curado e sem acesso a intenções de fatos protegidos.
 
-O pipeline não indexa código, issues, pull requests, conteúdo privado, arquivo gerado ou dados de conversa. A allowlist atual não autoriza os repositórios da segunda leva nem qualquer repositório de cliente. O manifesto registra SHA e licença; `license: null` significa que o GitHub não declarou licença, não que o projeto tenha licença aberta.
+O pipeline não indexa issues, pull requests, conteúdo privado, arquivos gerados ou dados de conversa. A allowlist não autoriza repositórios de clientes. O manifesto registra SHA e licença; `license: null` significa que o GitHub não declarou licença, não que o projeto tenha licença aberta.
 
 Nunca indexar segredo, conversa privada, dado pessoal, currículo com dado sensível, token, senha, e-mail privado de terceiro ou documento não aprovado.
 
@@ -655,7 +656,7 @@ O `README.md` deste repositório também é prova de trabalho. Contar o problema
 
 ### Etapa 6 — Evolução opcional
 
-- Sincronizar README/docs dos repositórios públicos da allowlist, com revisão do diff antes de atualizar o índice versionado.
+- Sincronizar documentação e código selecionado dos repositórios públicos da allowlist, com revisão do diff antes de atualizar o índice versionado.
 - Ingerir código selecionado e criar guias curados por stack somente após aprovação e avaliação de qualidade/privacidade.
 - Painel simples de perguntas frequentes e lacunas de conhecimento.
 - Melhorias de intenção e recuperação a partir de conversas reais anonimizadas e aprovadas.

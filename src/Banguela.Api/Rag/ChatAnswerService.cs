@@ -176,6 +176,15 @@ public sealed class ChatAnswerService(
         IReadOnlyList<KnowledgeSearchResult> results,
         AnalyzedQuestion question)
     {
+        var explicitCodeSymbol = results.FirstOrDefault(result =>
+            result.Chunk.Type == "github-code"
+            && result.Chunk.Symbol is { Length: >= 8 } symbol
+            && MentionsTerm(question.Normalized, symbol));
+        if (explicitCodeSymbol is not null)
+        {
+            return [explicitCodeSymbol];
+        }
+
         if (question.Intent == QuestionIntent.Stack)
         {
             var requestedStackChunkIds = question.AllowedChunks

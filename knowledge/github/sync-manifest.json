@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T03:37:52.221319+00:00",
+  "syncedAt": "2026-12-28T05:24:23.768910+00:00",
   "source": "GitHub unauthenticated public API and raw.githubusercontent.com",
   "repositories": [
     {
@@ -12,9 +12,63 @@
       "includedPaths": [
         "README.md",
         "docs/documento.md",
-        "docs/seo-indexacao.md"
+        "docs/seo-indexacao.md",
+        "src/app/(site)/page.tsx",
+        "src/app/(site)/sobre/page.tsx",
+        "src/app/(site)/contato/page.tsx",
+        "src/app/(site)/projetos/page.tsx",
+        "src/app/(site)/projetos/leilao-online/page.tsx",
+        "src/app/(site)/timeline/page.tsx",
+        "src/app/(site)/layout.tsx",
+        "src/app/(demo)/demo/fintrack/page.tsx",
+        "src/app/(demo)/demo/ludare/page.tsx",
+        "src/app/(demo)/demo/minecraft-panel/page.tsx",
+        "src/app/(demo)/layout.tsx",
+        "src/app/layout.tsx",
+        "src/components/project/fintrack-demo.tsx",
+        "src/components/project/ludare-demo.tsx",
+        "src/components/project/minecraft-panel-demo.tsx",
+        "src/components/project/project-frame.tsx",
+        "src/components/sections/experience-summary.tsx",
+        "src/components/sections/tech-stack.tsx",
+        "src/components/sections/featured-projects.tsx",
+        "src/components/sections/contact-cta.tsx",
+        "src/components/sections/case-study-architecture.tsx",
+        "src/components/sections/home-hero.tsx",
+        "src/components/contact/contact-modal.tsx",
+        "src/components/contact/contact-options.tsx",
+        "src/constants/contact.ts",
+        "src/constants/experience.ts",
+        "src/constants/projects.ts",
+        "src/constants/routes.ts",
+        "src/constants/technologies.ts",
+        "src/constants/case-study-leilao.ts",
+        "src/lib/contact-api.ts",
+        "src/lib/site-metadata.ts",
+        "src/lib/the-codefy.ts",
+        "src/components/layout/footer.tsx",
+        "src/components/layout/navbar.tsx",
+        "src/components/layout/page-shell.tsx",
+        "src/components/layout/site-intro.tsx",
+        "tests/e2e/navigation.spec.ts",
+        "tests/e2e/seo.spec.ts",
+        "package.json",
+        "next.config.ts",
+        "playwright.config.ts"
       ],
-      "chunkCount": 49
+      "unmatchedAuthorizedPatterns": [
+        "src/components/banguela/**",
+        "src/lib/banguela-brain.ts",
+        "tests/e2e/ignis-banguela.spec.ts"
+      ],
+      "excludedFiles": [
+        {
+          "path": "tests/e2e/consent.spec.ts",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 392,
+      "chunkCount": 441
     },
     {
       "fullName": "Padokazzz/elite-dev-leilao-online",
@@ -24,9 +78,540 @@
       "license": null,
       "publicUrl": "https://github.com/Padokazzz/elite-dev-leilao-online",
       "includedPaths": [
-        "README.md"
+        "README.md",
+        "front/README.md",
+        ".github/workflows/ci.yml",
+        "backend/accounts/__init__.py",
+        "backend/accounts/admin.py",
+        "backend/accounts/apps.py",
+        "backend/accounts/migrations/__init__.py",
+        "backend/accounts/urls.py"
       ],
-      "chunkCount": 29
+      "unmatchedAuthorizedPatterns": [],
+      "excludedFiles": [
+        {
+          "path": "front/src/pages/LoginPage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/src/pages/MyBidsPage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/src/pages/PainelPage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/src/pages/ReceiptPage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/src/pages/RegisterPage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/src/pages/RoomPage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/src/pages/VitrinePage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/src/pages/WalletPage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/src/styles/global.css",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/src/styles/tokens.css",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/src/theme.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/tsconfig.app.json",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/tsconfig.json",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/tsconfig.node.json",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/vercel.json",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "front/vite.config.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "backend/accounts/migrations/0001_initial.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/accounts/migrations/0002_alter_user_options_user_unique_user_email_ci.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/accounts/models.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/accounts/permissions.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/accounts/serializers.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/accounts/tests.py",
+          "reason": "potential-credential-review"
+        },
+        {
+          "path": "backend/accounts/views.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/admin.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/apps.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/management/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/management/commands/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/management/commands/seed_demo.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/management/commands/settle_auctions_loop.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/management/commands/settle_expired_auctions.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/migrations/0001_initial.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/migrations/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/models.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/pagination.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/serializers.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/services.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/test_seed.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/tests.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/urls.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/auctions/views.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/audit/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/audit/admin.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/audit/apps.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/audit/migrations/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/audit/models.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/audit/services.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/audit/tests.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/audit/views.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/admin.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/apps.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/consumers.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/events.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/exceptions.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/groups.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/migrations/0001_initial.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/migrations/0002_bid_hash_bid_prev_hash.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/migrations/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/models.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/serializers.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/services.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/tests.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/urls.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/bidding/views.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/catalog/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/catalog/admin.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/catalog/apps.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/catalog/migrations/0001_initial.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/catalog/migrations/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/catalog/models.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/catalog/serializers.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/catalog/services.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/catalog/tests.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/catalog/urls.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/catalog/views.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/config/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/config/asgi.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/config/exceptions.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/config/settings.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/config/urls.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/config/wsgi.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/Dockerfile",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/manage.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/receipts/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/receipts/admin.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/receipts/apps.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/receipts/migrations/0001_initial.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/receipts/migrations/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/receipts/models.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/receipts/tests.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/receipts/urls.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/receipts/views.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/render-start.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/admin.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/apps.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/exceptions.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/migrations/0001_initial.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/migrations/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/models.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/serializers.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/services.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/tests.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/urls.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/wallets/views.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "docker-compose.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/.oxlintrc.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/index.html",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/package.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/api/client.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/api/client.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/api/types.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/App.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/auth/AuthContext.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/components/AuctionCard.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/components/Layout.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/components/Pagination.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/components/StatusBadge.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/components/Thumb.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/hooks/useAuctionRoom.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/hooks/useCountdown.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/lib/bidErrors.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/lib/bids.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/lib/bids.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/lib/datetime.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/lib/money.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/lib/money.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/main.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "front/src/pages/AuditPage.tsx",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 8,
+      "chunkCount": 41
     },
     {
       "fullName": "Padokazzz/FinTrack",
@@ -46,6 +631,1482 @@
         "docs/LOCAL_DOCKER_SETUP.md",
         "docs/TESTING_STRATEGY.md"
       ],
+      "unmatchedAuthorizedPatterns": [],
+      "excludedFiles": [
+        {
+          "path": "src/FinTrack.Application/Validators/Categories/UpdateCategoryRequestValidator.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Validators/Recurrences/RecurrenceValidators.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Validators/Transactions/CreateTransactionRequestValidator.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Validators/Transactions/TransactionFilterRequestValidator.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Validators/Transactions/UpdateTransactionRequestValidator.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Validators/Transfers/CreateTransferRequestValidator.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Common/BaseEntity.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/Account.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/Category.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/EmailVerification.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/ExperienceEvent.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/FinancialGoal.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/FinancialJournalEntry.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/InvestmentAsset.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/InvestmentManualPrice.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/MarketAlert.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/MarketCatalogAsset.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/MarketCatalogCursor.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/MarketFavorite.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/MarketHistoricalPrice.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/MarketObservation.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/NotificationDelivery.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/NotificationDeliveryStatus.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/NotificationPreference.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/PushSubscription.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/RecurrenceAmortization.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/RecurringOccurrence.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/RecurringRule.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/RefreshSession.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/SocialProfile.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/SpendingBudget.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/Transaction.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/Transfer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/User.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Entities/UserNotification.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Enums/AccountType.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Enums/RecurringPaymentMethod.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/Enums/TransactionType.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Domain/FinTrack.Domain.csproj",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Accounts/AccountBalanceIntegrity.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Accounts/AccountBalanceIntegrityException.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Accounts/ProtectAccountBalances.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Authentication/EmailVerificationService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Authentication/JwtSettings.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Authentication/JwtTokenGenerator.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Authentication/PasswordHasher.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Authentication/PasswordRecoveryService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Authentication/RefreshSessionService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/AccountConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/CategoryConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/ExperienceEventConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/FinancialJournalConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/GoalConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/InvestmentConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/InvestmentManualPriceConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/MarketAlertConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/MarketCatalogConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/MarketFavoriteConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/MarketHistoricalPriceConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/MarketObservationConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/NotificationConfigurations.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/OutboxMessageConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/RecurrenceConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/RefreshSessionConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/SocialProfileConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/TransactionConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/TransferConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Configurations/UserConfiguration.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/FinTrackDbContext.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20260610230812_InitialCreate.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20260610230812_InitialCreate.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20260702000148_AddTransfers.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20260702000148_AddTransfers.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261126022457_ProtectAccountBalanceConcurrency.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261126022457_ProtectAccountBalanceConcurrency.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261126121911_AddMonthlyRecurrences.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261126121911_AddMonthlyRecurrences.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261126124039_AddRefreshSessions.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261126124039_AddRefreshSessions.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261126173059_AddSpendingBudgets.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261126173059_AddSpendingBudgets.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127131820_AddEmailVerification.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127131820_AddEmailVerification.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127152307_AddPasswordRecovery.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127152307_AddPasswordRecovery.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127155646_LinkCreditCards.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127155646_LinkCreditCards.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127160644_AddRecurringPaymentDetails.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127160644_AddRecurringPaymentDetails.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127161236_AddRecurrenceEditingAndAmortization.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127161236_AddRecurrenceEditingAndAmortization.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127161905_AddAmortizationSavings.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127161905_AddAmortizationSavings.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127162752_SignAmortizationHistory.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261127162752_SignAmortizationHistory.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261202171736_AddDeferredRecurringPayments.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261202171736_AddDeferredRecurringPayments.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203132858_AddInvestmentLedger.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203132858_AddInvestmentLedger.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203134012_AddMarketGoalsJournalAndExperience.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203134012_AddMarketGoalsJournalAndExperience.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203135219_AddManualPricesAndMarketFavorites.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203135219_AddManualPricesAndMarketFavorites.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203143106_AddMarketObservationMetadata.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203143106_AddMarketObservationMetadata.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203151706_AddMarketCatalog.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203151706_AddMarketCatalog.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203152344_AddMarketCatalogCursor.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203152344_AddMarketCatalogCursor.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203173714_AddMarketHistoricalPrices.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261203173714_AddMarketHistoricalPrices.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204135257_PreserveMissionHistory.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204135257_PreserveMissionHistory.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204140804_AddSocialProfiles.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204140804_AddSocialProfiles.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204141944_AddProfileAppearance.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204141944_AddProfileAppearance.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204143439_AddProfilePersonality.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204143439_AddProfilePersonality.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204144718_AddProfileCoversAndHighlights.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204144718_AddProfileCoversAndHighlights.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204150242_AddProfileContact.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204150242_AddProfileContact.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204153608_AddProfileFollows.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204153608_AddProfileFollows.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204160946_ExpandMarketAlerts.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261204160946_ExpandMarketAlerts.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261210123057_AddTransactionOutbox.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261210123057_AddTransactionOutbox.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261213165453_AddCsvReports.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261213165453_AddCsvReports.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261214140031_AddAccountBalanceSignature.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261214140031_AddAccountBalanceSignature.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261217135925_AddNotifications.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/20261217135925_AddNotifications.Designer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/Migrations/FinTrackDbContextModelSnapshot.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/PostgresConnection.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Data/UnitOfWork.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Extensions/DependencyInjectionExtensions.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/FinTrack.Infrastructure.csproj",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Gamification/BadgeCatalog.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Gamification/BadgeTimeline.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Gamification/ExperienceProgress.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Gamification/GamificationService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Gamification/MissionCatalog.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Gamification/MissionSelection.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Goals/GoalService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Insights/SpendingInsights.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Investments/InvestmentService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Investments/ManualPrices.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Investments/PortfolioService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Journal/JournalService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Market/AlertNotifications.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Market/CoinCapMarketProvider.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Market/HistoricalPriceStorage.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Market/MarketAlerts.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Market/MarketAvailability.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Market/MarketCatalog.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Market/MarketFavorites.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Market/MarketMetadata.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Market/MarketProviders.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Market/MarketStore.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Market/ProviderHistory.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Messaging/AlertMessaging.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Messaging/NotificationMessaging.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Messaging/OutboxMessage.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Messaging/RabbitMqConnection.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Messaging/ReportMessaging.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Messaging/TransactionMessaging.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Notifications/NotificationDeliveryEligibility.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Notifications/NotificationDeliveryLeases.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Notifications/NotificationDispatch.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Notifications/NotificationFeatures.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Notifications/NotificationInbox.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Notifications/NotificationRecords.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Notifications/PushRetrySchedule.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Notifications/PushSubscriptionInput.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Notifications/PushSubscriptions.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Notifications/SubscriptionEncryption.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Privacy/PrivacyService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Recurrences/AmortizationIntegrity.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Recurrences/RecurrenceService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Reports/CsvReport.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Reports/CsvReportService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Repositories/AccountRepository.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Repositories/CategoryRepository.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Repositories/TransactionRepository.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Repositories/TransferRepository.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Repositories/UserRepository.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Social/AvatarImage.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Social/ProfileAppearance.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Social/ProfileHighlights.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Social/ProfileIdentity.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Infrastructure/Social/ProfileService.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/AlertTriggeredConsumer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/Dockerfile",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/ExpiredReportsCleanup.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/FinTrack.Worker.csproj",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/NotificationDispatchConsumer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/packages.lock.json",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/PendingPushDeliveryProcessor.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/Program.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/RabbitConsumer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/ReportRequestedConsumer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/TransactionCreatedConsumer.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/FinTrack.Worker/WebPushTransport.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/FinTrack.Tests.csproj",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Gamification/BadgeCatalogTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Gamification/MissionSelectionTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Investments/InvestmentPositionTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Market/MarketAlertTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Market/MarketHistoryCoverageTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Market/MarketProviderTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Messaging/AccountBalanceIntegrityTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Messaging/AlertNotificationTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Messaging/PostgresFactAttribute.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Messaging/RabbitMqConnectionTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Messaging/TransactionExperienceTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Messaging/TransactionOutboxTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Notifications/NotificationFeaturesTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Notifications/NotificationPostgresTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Notifications/PushDeliveryPolicyTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Notifications/PushSubscriptionInputTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Notifications/SubscriptionEncryptionTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/PostgresConnectionTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Projections/FinancialProjectionTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Recurrences/AmortizationIntegrityTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Scheduling/MonthlyScheduleTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Services/AccountServiceTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Services/AuthServiceTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Services/CategoryServiceTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Services/SummaryServiceTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Services/TransactionServiceTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Services/TransferServiceTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Social/AvatarImageTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/SpendingInsightsTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Validators/Accounts/CreateAccountRequestValidatorTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Validators/Auth/RegisterRequestValidatorTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Validators/Categories/CreateCategoryRequestValidatorTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Validators/Recurrences/CreateRecurrenceRequestValidatorTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/FinTrack.Tests/Validators/Transactions/CreateTransactionRequestValidatorTests.cs",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/integration/test_alerts.py",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/integration/test_csv_exports.py",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/integration/test_email_verification.py",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/integration/test_investments.py",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/integration/test_notifications.py",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/integration/test_profiles.py",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tests/integration/test_transfers.py",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "compose.fintrack-2.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "compose.worker.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/async-runtime-grants.sql",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/ledger-discrepancies.sql",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/reconcile-ledger.sql",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/runtime-role.sql",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/verify-ledger-history.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/with-neon-env.mjs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/worker-role.sql",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "docker-compose.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "Dockerfile",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "Dockerfile.pilot",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "FinTrack.slnx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/appsettings.Development.example.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/appsettings.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/AccountsController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/AuthController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/CategoriesController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/CsvExportsController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/GamificationController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/GoalsController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/InsightsController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/InvestmentsController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/JournalController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/MarketAlertsController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/MarketController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/NotificationsController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/NotificationsController.Inbox.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/NotificationsController.Preferences.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/NotificationsController.Push.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/NotificationsController.Test.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/ProfilesController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/ProjectionsController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/RecurrencesController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/ReportsController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/SummariesController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/TransactionsController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Controllers/TransfersController.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Extensions/AuthenticationExtensions.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Filters/ValidationFilter.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/FinTrack.Api.csproj",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Middlewares/ExceptionHandlingMiddleware.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Models/PaginationQuery.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Models/ValidationErrorResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Program.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Properties/launchSettings.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Services/CurrentUserService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Services/LedgerReconciliationWorker.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Services/MarketCatalogWorker.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Services/MarketWorker.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Services/OutboxPublisher.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Services/PersonalAlertWorker.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Services/RabbitMqHealthCheck.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Api/Services/RecurrenceWorker.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Alerts/AlertModels.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Common/AccountHasRecurringPaymentsException.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Common/MonthlySchedule.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Common/PaginatedResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Common/Result.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Accounts/AccountResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Accounts/AdjustAccountBalanceRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Accounts/CreateAccountRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Accounts/UpdateAccountRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Auth/AuthResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Auth/LoginRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Auth/RegisterRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Categories/CategoryResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Categories/CreateCategoryRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Categories/UpdateCategoryRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Recurrences/RecurrenceModels.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Reports/CategoryTotal.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Summaries/MonthlyComparisonRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Summaries/MonthlySummaryResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Summaries/OverallBalanceResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Transactions/CreateTransactionRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Transactions/TransactionFilterRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Transactions/TransactionResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Transactions/UpdateTransactionRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Transfers/CreateTransferRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/DTOs/Transfers/TransferResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Events/AlertTriggered.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Events/NotificationCreated.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Events/ReportRequested.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Events/TransactionCreated.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Extensions/DependencyInjectionExtensions.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/FinTrack.Application.csproj",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Goals/GoalModels.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Repositories/IAccountRepository.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Repositories/ICategoryRepository.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Repositories/ITransactionRepository.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Repositories/ITransferRepository.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Repositories/IUnitOfWork.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Repositories/IUserRepository.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Security/IJwtTokenGenerator.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Security/IPasswordHasher.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Services/IAccountService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Services/IAuthService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Services/ICategoryService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Services/ICurrentUserService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Services/IRecurrenceService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Services/ISummaryService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Services/ITransactionService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Interfaces/Services/ITransferService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Investments/InvestmentModels.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Investments/InvestmentPosition.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Journal/JournalModels.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Projections/FinancialProjection.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Services/AccountService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Services/AuthService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Services/CategoryService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Services/SummaryService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Services/TransactionCsv.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Services/TransactionService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Services/TransferService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Validators/Accounts/CreateAccountRequestValidator.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Validators/Accounts/UpdateAccountRequestValidator.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Validators/Auth/LoginRequestValidator.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Validators/Auth/RegisterRequestValidator.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/FinTrack.Application/Validators/Categories/CreateCategoryRequestValidator.cs",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
       "chunkCount": 229
     },
     {
@@ -58,6 +2119,700 @@
       "includedPaths": [
         "README.md"
       ],
+      "unmatchedAuthorizedPatterns": [
+        "docs/**"
+      ],
+      "excludedFiles": [
+        {
+          "path": "src/features/summaries/components/CategoryReport.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/components/CsvExportButton.test.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/components/CsvExportButton.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/components/GettingStarted.test.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/components/GettingStarted.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/components/MonthlyOverviewChart.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/components/MonthYearSelector.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/components/RecentTransactions.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/components/SpendingInsights.test.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/components/SpendingInsights.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/DashboardPage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/MonthlySummaryPage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/summaries-service.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/summaries/types.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transactions/components/QuickExpense.test.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transactions/components/QuickExpense.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transactions/components/TransactionFilters.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transactions/components/TransactionForm.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transactions/components/TransactionRow.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transactions/transaction-schemas.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transactions/transactions-service.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transactions/TransactionsPage.test.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transactions/TransactionsPage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transactions/types.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transfers/components/TransferForm.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transfers/transfer-schemas.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transfers/transfers-service.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transfers/TransfersPage.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/features/transfers/types.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/index.css",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/api-error.test.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/api-error.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/api.test.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/api.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/auth-storage.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/formatters.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/i18n/language-context.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/i18n/LanguageProvider.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/i18n/translations.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/i18n/useLanguage.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/pagination.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/performance.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/platform/desktop.test.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/platform/desktop.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/theme/theme-context.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/theme/ThemeProvider.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/lib/theme/useTheme.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "src/main.tsx",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tsconfig.app.json",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tsconfig.json",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "tsconfig.node.json",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": "vite.config.ts",
+          "reason": "source-file-limit"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "Dockerfile",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "eslint.config.js",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "index.html",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "nginx.conf.template",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "package.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src-tauri/Cargo.toml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src-tauri/gen/apple/Assets.xcassets/AppIcon.appiconset/Contents.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src-tauri/gen/apple/Assets.xcassets/Contents.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src-tauri/gen/apple/project.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src-tauri/tauri.conf.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/App.css",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/App.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/app/lazy-pages.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/app/NotFoundPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/app/providers.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/app/RouteErrorPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/app/routes.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/app/routes.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/layout/AppLayout.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/layout/Header.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/layout/LanguageSelect.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/layout/ProtectedRoute.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/layout/Sidebar.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/layout/ThemeSelect.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/Alert.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/AuthShell.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/EmptyState.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/FinTrackLogo.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/form-styles.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/FormDialog.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/FormSection.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/InlineFinancialSetup.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/InstallWebApp.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/InstallWebApp.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/PageLoader.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/Pagination.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/PerformanceValue.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/PerformanceValue.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/ui/SummaryCard.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/accounts/account-schemas.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/accounts/accounts-service.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/accounts/AccountsPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/accounts/components/AccountBalanceForm.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/accounts/components/AccountCard.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/accounts/components/AccountForm.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/accounts/components/AccountForm.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/accounts/components/CardPayment.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/accounts/types.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/alerts/AlertsPage.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/alerts/AlertsPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/auth/auth-schemas.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/auth/auth-schemas.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/auth/auth-service.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/auth/EmailChallengeForm.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/auth/LoginPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/auth/PasswordRecoveryPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/auth/RegisterPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/auth/types.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/auth/use-auth.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/categories/categories-service.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/categories/CategoriesPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/categories/category-schemas.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/categories/components/CategoryCard.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/categories/components/CategoryForm.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/categories/types.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/gamification/BadgeCollection.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/gamification/DailyMissionsSummary.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/gamification/GamificationPage.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/gamification/GamificationPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/gamification/mission-overview.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/goals/GoalsPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/insights/InsightsPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/investments/asset-classes.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/investments/InvestmentsPage.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/investments/InvestmentsPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/investments/PortfolioSummary.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/journal/JournalPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/comparison.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/comparison.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/history-axis.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/history-axis.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/InvestmentNavigation.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/market-data.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/market-data.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/MarketCatalog.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/MarketComparison.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/MarketDetails.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/MarketMetricCharts.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/MarketOverview.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/MarketPage.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/market/MarketPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/privacy/PrivacyPages.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/privacy/PrivacyPages.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/profiles/appearance-options.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/profiles/highlight-options.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/profiles/HighlightEditor.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/profiles/profile-data.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/profiles/ProfileAppearance.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/profiles/ProfileEditor.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/profiles/ProfileHighlights.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/profiles/ProfilePages.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/profiles/ProfilePages.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/profiles/ShareProfileButton.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/projections/ProjectionsPage.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/projections/ProjectionsPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/AmortizationComparisonForm.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/AmortizationPanel.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/AmortizationPanel.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/DeferOccurrenceButton.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/OccurrenceConfirmation.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/recurrence-cache.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/RecurrenceEditor.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/RecurrenceForm.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/RecurrenceForm.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/recurrences-service.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/RecurrencesPage.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/UpcomingRecurrences.test.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/recurrences/UpcomingRecurrences.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/features/summaries/components/CategoryReport.test.tsx",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
       "chunkCount": 30
     },
     {
@@ -71,6 +2826,174 @@
         "README.md",
         "docs/PRINTING.md"
       ],
+      "unmatchedAuthorizedPatterns": [],
+      "excludedFiles": [
+        {
+          "path": "config.yaml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "launch.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "LICENSE",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "MTGProxy.spec",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "pyproject.toml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "requirements.txt",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/__main__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/cache/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/cache/image_cache.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/cli.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/config.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/deck/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/deck/reader.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/gui/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/gui/app.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/images/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/images/processor.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/layout/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/layout/a4.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/layout/cut_marks.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/layout/duplex.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/models.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/pdf/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/pdf/generator.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/scryfall/__init__.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/scryfall/client.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/scryfall/parser.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/scryfall/selector.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/units.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/mtg_proxy/util.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/test_config.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/test_deck_reader.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/test_duplex.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/test_gui.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/test_image_cache.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/test_image_processor.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/test_layout.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/test_pdf.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/test_scryfall_selector.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/test_units.py",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
       "chunkCount": 19
     },
     {
@@ -81,9 +3004,205 @@
       "license": null,
       "publicUrl": "https://github.com/Padokazzz/homelab-panel",
       "includedPaths": [
-        "README.md"
+        "README.md",
+        "AGENTS.md",
+        "GUIA-CICD.md"
       ],
-      "chunkCount": 17
+      "unmatchedAuthorizedPatterns": [
+        "docs/**"
+      ],
+      "excludedFiles": [
+        {
+          "path": ".github/workflows/ci-cd.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/atualiza-painel.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/docker-compose.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "Dockerfile",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "HomelabPanel.sln",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/appsettings.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/HomelabPanel.Api.csproj",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Models/AuthModels.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Models/PanelModels.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Program.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Properties/launchSettings.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Services/AllowedServicesCatalog.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Services/DockerProxyServicesProvider.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Services/IDataProviders.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Services/LinuxSystemMetricsProvider.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Services/MockDataProviders.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Services/PanelDatabase.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Services/PanelOptions.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Services/PasswordHasher.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/HomelabPanel.Api/Services/SessionAuth.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/HomelabPanel.Tests/AllowedServicesCatalogTests.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/HomelabPanel.Tests/ApiIntegrationTests.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/HomelabPanel.Tests/AuthAndAuditTests.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/HomelabPanel.Tests/DockerProxyParsingTests.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/HomelabPanel.Tests/HomelabPanel.Tests.csproj",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/HomelabPanel.Tests/ServiceActionsTests.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/package.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/App.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/components/ConfirmDialog.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/components/Icons.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/components/LoginView.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/components/LogsView.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/components/MetricHistoryChart.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/components/SecondaryViews.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/components/ServiceCard.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/components/SettingsView.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/components/Sparkline.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/index.css",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/lib/api.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/lib/format.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/lib/format.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/lib/metricHistory.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/lib/metricHistory.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/main.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/src/types.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/tsconfig.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "web/vite.config.ts",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
+      "chunkCount": 28
     },
     {
       "fullName": "Padokazzz/minecraft-panel",
@@ -93,21 +3212,460 @@
       "license": "MIT",
       "publicUrl": "https://github.com/Padokazzz/minecraft-panel",
       "includedPaths": [
-        "README.md"
+        "README.md",
+        "AUDITORIA-VISUAL.md",
+        "DIAGNOSTICO-UPDATE.md"
       ],
-      "chunkCount": 21
+      "unmatchedAuthorizedPatterns": [
+        "docs/**",
+        "frontend/vite.config.*"
+      ],
+      "excludedFiles": [
+        {
+          "path": "backend/package.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/src/app.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/src/middleware/auth.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/src/routes/auth.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/src/routes/server.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/src/services/sshService.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/src/services/updateJob.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/src/services/vpsMonitor.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/src/types/index.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/src/utils/logger.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/tests/logs.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/tests/ssh.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/tests/update.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/tests/vps.test.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "backend/tsconfig.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/bedrock_manager.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/test-update.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/package.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/app/dashboard/dashboard.css",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/app/dashboard/page.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/app/globals.css",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/app/layout.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/app/login/login.css",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/app/login/page.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/app/page.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/command-panel.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/log-viewer.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/minecraft-icon.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/server-status.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/server-terminal.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/server-update.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/theme-menu.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/ui/badge.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/ui/button.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/ui/card.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/ui/input.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/ui/label.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/ui/sonner.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/valley.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/components/vps-monitor.tsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/lib/api.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/lib/auth.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/lib/utils.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/proxy.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/src/types/index.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "frontend/tsconfig.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "LICENSE",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
+      "chunkCount": 38
     },
     {
       "fullName": "Padokazzz/banguela-api",
-      "commitSha": "031b713f31c13cf5f0260d181ea78e44027f7518",
+      "commitSha": "f94e1c620214e69833b61ec1eb2fbe1c651f79f0",
       "defaultBranch": "main",
       "language": "C#",
       "license": null,
       "publicUrl": "https://github.com/Padokazzz/banguela-api",
       "includedPaths": [
-        "README.md"
+        "README.md",
+        "API-CONTRACT.md",
+        "deploy/homelab/README.md",
+        "rag/README.md"
       ],
-      "chunkCount": 8
+      "unmatchedAuthorizedPatterns": [
+        "AGENTS.md",
+        "knowledge/**"
+      ],
+      "excludedFiles": [
+        {
+          "path": "BANGUELA-API.md",
+          "reason": "chat-only-content-review"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": ".github/workflows/sync-github-docs.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "Banguela.slnx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/homelab/docker-compose.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "deploy/homelab/update.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "docker-compose.yml",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "Dockerfile",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "rag/evaluation-questions.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/appsettings.Development.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/appsettings.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Banguela.Api.csproj",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Chat/BalloonOption.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Chat/BalloonService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Chat/ChatRequestValidator.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Chat/SessionCapacityException.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Chat/SessionKeyHasher.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Chat/SessionStore.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Chat/VisitorSession.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Contact/ContactIntentService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Contact/DataRetentionWorker.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Contact/IContactIntentService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Contact/TelegramContactNotifier.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Contracts/BalloonRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Contracts/BalloonResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Contracts/ChatRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Contracts/ChatResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Contracts/ContactIntentRequest.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Contracts/ContactIntentResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Contracts/HealthResponse.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Data/IConversationStore.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Data/SqliteConversationStore.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Games/GameProgress.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Games/GameService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Knowledge/KnowledgeBase.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Knowledge/KnowledgeChunk.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Middleware/SessionCapacityExceptionHandler.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Program.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Properties/launchSettings.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Rag/CharacterNgramVectorizer.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Rag/ChatAnswerService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Rag/HybridKnowledgeSearch.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Rag/IChatAnswerService.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Rag/QuestionAnalyzer.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Rag/QuestionIntent.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Security/InMemoryRequestRateLimiter.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Security/IRequestRateLimiter.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/Banguela.Api/Security/PortfolioCorsPolicySetup.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/Banguela.Api.Tests/Banguela.Api.Tests.csproj",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/Banguela.Api.Tests/ChatContractTests.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/Banguela.Api.Tests/GameAndBalloonTests.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/Banguela.Api.Tests/KnowledgeEvaluationTests.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/Banguela.Api.Tests/PersistenceAndAbuseTests.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/Banguela.Api.Tests/RagAnswerTests.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/Banguela.Api.Tests/TelegramContactNotifierTests.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tests/Banguela.Api.Tests/TestWebApplicationFactory.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tools/sync_github_docs.py",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "tools/test_sync_github_docs.py",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
+      "chunkCount": 38
     },
     {
       "fullName": "Padokazzz/Padokazzz",
@@ -119,8 +3677,228 @@
       "includedPaths": [
         "README.md"
       ],
+      "unmatchedAuthorizedPatterns": [],
+      "excludedFiles": [],
+      "codeChunkCount": 0,
       "chunkCount": 16
+    },
+    {
+      "fullName": "Padokazzz/netcore",
+      "commitSha": "2ccbc388dee4acf4d9a7d062d8bf443e7038c850",
+      "defaultBranch": "main",
+      "language": "C#",
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/netcore",
+      "includedPaths": [],
+      "unmatchedAuthorizedPatterns": [
+        "README.md",
+        "src/**"
+      ],
+      "excludedFiles": [
+        {
+          "path": "Program.cs",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "TesteApi.csproj",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
+      "chunkCount": 0
+    },
+    {
+      "fullName": "Padokazzz/botpress-extension",
+      "commitSha": "68138f2e6e0b828bc72e1e50ceb8ea832137d87b",
+      "defaultBranch": "main",
+      "language": "JavaScript",
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/botpress-extension",
+      "includedPaths": [
+        "README.md"
+      ],
+      "unmatchedAuthorizedPatterns": [],
+      "excludedFiles": [
+        {
+          "path": "package.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/extension.ts",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/webview.ts",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
+      "chunkCount": 34
+    },
+    {
+      "fullName": "Padokazzz/j81-linux",
+      "commitSha": "a300c0a7f54a9afd5db4c1a5eba11a074e174604",
+      "defaultBranch": "main",
+      "language": "Shell",
+      "license": "GPL-2.0",
+      "publicUrl": "https://github.com/Padokazzz/j81-linux",
+      "includedPaths": [
+        "README.md",
+        "docs/NATIVE_BOOT.md",
+        "docs/ROADMAP.md"
+      ],
+      "unmatchedAuthorizedPatterns": [],
+      "excludedFiles": [
+        {
+          "path": "image/tests/alpine-boot-probe.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "image/tests/browser.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "image/tests/services.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "scripts/build-initramfs.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "scripts/build-kernel.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "scripts/build-rootfs-image.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "scripts/test-alpine-boot.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "scripts/test-root-handoff.sh",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "scripts/verify-j81-boot.py",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
+      "chunkCount": 51
+    },
+    {
+      "fullName": "Padokazzz/to-do-list",
+      "commitSha": "504bccbb9879ac99cdaa16e645ea5f397b9b2d8d",
+      "defaultBranch": "main",
+      "language": "JavaScript",
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/to-do-list",
+      "includedPaths": [
+        "README.md"
+      ],
+      "unmatchedAuthorizedPatterns": [],
+      "excludedFiles": [
+        {
+          "path": "package.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/App.css",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/App.jsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/Filter.jsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/Search.jsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/Todo.jsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/components/TodoForm.jsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/main.jsx",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
+      "chunkCount": 3
+    },
+    {
+      "fullName": "Padokazzz/Cadastro-de-usuario",
+      "commitSha": "8cfc90bec11d5af5c75fe3eaf6264c632541543c",
+      "defaultBranch": "main",
+      "language": "JavaScript",
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/Cadastro-de-usuario",
+      "includedPaths": [],
+      "unmatchedAuthorizedPatterns": [
+        "README.md",
+        "src/**"
+      ],
+      "excludedFiles": [
+        {
+          "path": "package.json",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
+      "chunkCount": 0
+    },
+    {
+      "fullName": "Padokazzz/Cadastro-de-usuario-front-end",
+      "commitSha": "62283f9670c1f9e744fc753e117c7f314146df8e",
+      "defaultBranch": "main",
+      "language": "JavaScript",
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/Cadastro-de-usuario-front-end",
+      "includedPaths": [
+        "README.md"
+      ],
+      "unmatchedAuthorizedPatterns": [],
+      "excludedFiles": [
+        {
+          "path": "package.json",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/index.css",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/main.jsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/pages/Home/index.jsx",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/pages/Home/style.css",
+          "reason": "global-code-chunk-limit"
+        },
+        {
+          "path": "src/services/api.js",
+          "reason": "global-code-chunk-limit"
+        }
+      ],
+      "codeChunkCount": 0,
+      "chunkCount": 2
     }
   ],
-  "chunkCount": 418
+  "chunkCount": 970,
+  "codeChunkCount": 400
 }

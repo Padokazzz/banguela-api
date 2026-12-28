@@ -3,54 +3,358 @@
     "fullName": "Padokazzz/Portfolio",
     "projectId": null,
     "priority": 90,
-    "category": "portfolio"
+    "codePriority": 60,
+    "category": "portfolio",
+    "allowedPathPatterns": [
+      "README.md",
+      "docs/**",
+      "src/app/(site)/page.tsx",
+      "src/app/(site)/sobre/page.tsx",
+      "src/app/(site)/contato/page.tsx",
+      "src/app/(site)/projetos/page.tsx",
+      "src/app/(site)/projetos/leilao-online/page.tsx",
+      "src/app/(site)/timeline/page.tsx",
+      "src/app/(site)/layout.tsx",
+      "src/app/(demo)/**",
+      "src/app/layout.tsx",
+      "src/components/project/**",
+      "src/components/sections/experience-summary.tsx",
+      "src/components/sections/tech-stack.tsx",
+      "src/components/sections/featured-projects.tsx",
+      "src/components/sections/contact-cta.tsx",
+      "src/components/sections/case-study-architecture.tsx",
+      "src/components/sections/home-hero.tsx",
+      "src/components/contact/**",
+      "src/constants/contact.ts",
+      "src/constants/experience.ts",
+      "src/constants/projects.ts",
+      "src/constants/routes.ts",
+      "src/constants/technologies.ts",
+      "src/constants/case-study-leilao.ts",
+      "src/lib/contact-api.ts",
+      "src/lib/site-metadata.ts",
+      "src/lib/the-codefy.ts",
+      "src/components/layout/footer.tsx",
+      "src/components/layout/navbar.tsx",
+      "src/components/layout/page-shell.tsx",
+      "src/components/layout/site-intro.tsx",
+      "src/components/banguela/**",
+      "src/lib/banguela-brain.ts",
+      "tests/e2e/navigation.spec.ts",
+      "tests/e2e/seo.spec.ts",
+      "tests/e2e/consent.spec.ts",
+      "package.json",
+      "next.config.ts",
+      "playwright.config.ts",
+      "tests/e2e/ignis-banguela.spec.ts"
+    ],
+    "pathPriorityPatterns": [
+      "README.md",
+      "docs/**",
+      "src/app/(site)/page.tsx",
+      "src/app/(site)/sobre/page.tsx",
+      "src/app/(site)/contato/page.tsx",
+      "src/app/(site)/projetos/page.tsx",
+      "src/app/(site)/projetos/leilao-online/page.tsx",
+      "src/app/(site)/timeline/page.tsx",
+      "src/app/(site)/layout.tsx",
+      "src/app/(demo)/**",
+      "src/app/layout.tsx",
+      "src/components/project/**",
+      "src/components/sections/experience-summary.tsx",
+      "src/components/sections/tech-stack.tsx",
+      "src/components/sections/featured-projects.tsx",
+      "src/components/sections/contact-cta.tsx",
+      "src/components/sections/case-study-architecture.tsx",
+      "src/components/sections/home-hero.tsx",
+      "src/components/contact/**",
+      "src/constants/contact.ts",
+      "src/constants/experience.ts",
+      "src/constants/projects.ts",
+      "src/constants/routes.ts",
+      "src/constants/technologies.ts",
+      "src/constants/case-study-leilao.ts",
+      "src/lib/contact-api.ts",
+      "src/lib/site-metadata.ts",
+      "src/lib/the-codefy.ts",
+      "src/components/layout/footer.tsx",
+      "src/components/layout/navbar.tsx",
+      "src/components/layout/page-shell.tsx",
+      "src/components/layout/site-intro.tsx",
+      "src/components/banguela/**",
+      "src/lib/banguela-brain.ts",
+      "tests/e2e/navigation.spec.ts",
+      "tests/e2e/seo.spec.ts",
+      "tests/e2e/consent.spec.ts",
+      "tests/e2e/ignis-banguela.spec.ts",
+      "package.json",
+      "next.config.ts",
+      "playwright.config.ts"
+    ],
+    "excludedPathPatterns": [
+      "public/**",
+      "playwright.admin.config.ts",
+      "package-lock.json"
+    ]
   },
   {
     "fullName": "Padokazzz/elite-dev-leilao-online",
     "projectId": "leilao-online",
     "priority": 100,
-    "category": "project"
+    "codePriority": 60,
+    "category": "project",
+    "allowedPathPatterns": [
+      "README.md",
+      "backend/**",
+      "front/**",
+      "docker-compose.yml",
+      ".github/workflows/**"
+    ],
+    "excludedPathPatterns": []
   },
   {
     "fullName": "Padokazzz/FinTrack",
     "projectId": "fintrack",
     "priority": 100,
-    "category": "project"
+    "codePriority": 60,
+    "category": "project",
+    "allowedPathPatterns": [
+      "README.md",
+      "docs/**",
+      "src/**",
+      "tests/**",
+      "FinTrack.slnx",
+      "Dockerfile",
+      "Dockerfile.pilot",
+      "docker-compose.yml",
+      "compose.fintrack-2.yml",
+      "compose.worker.yml",
+      "deploy/**",
+      ".github/workflows/**"
+    ],
+    "excludedPathPatterns": []
   },
   {
     "fullName": "Padokazzz/fintrack-web",
     "projectId": "fintrack",
     "priority": 100,
-    "category": "project"
+    "codePriority": 60,
+    "category": "project",
+    "allowedPathPatterns": [
+      "README.md",
+      "docs/**",
+      "src/**",
+      "src-tauri/**",
+      "index.html",
+      "package.json",
+      "vite.config.ts",
+      "tsconfig.json",
+      "tsconfig.app.json",
+      "tsconfig.node.json",
+      "eslint.config.js",
+      "Dockerfile",
+      "nginx.conf.template",
+      ".github/workflows/**"
+    ],
+    "excludedPathPatterns": [
+      "public/**",
+      "package-lock.json"
+    ]
   },
   {
     "fullName": "Padokazzz/mtg-proxy-printer",
     "projectId": "mtg-proxy-printer",
     "priority": 100,
-    "category": "project"
+    "codePriority": 60,
+    "category": "project",
+    "allowedPathPatterns": [
+      "README.md",
+      "docs/**",
+      "src/**",
+      "tests/**",
+      "launch.py",
+      "pyproject.toml",
+      "requirements.txt",
+      "MTGProxy.spec",
+      "config.yaml",
+      "LICENSE"
+    ],
+    "excludedPathPatterns": [
+      "saida/**",
+      "logo.png",
+      "logo.ico"
+    ]
   },
   {
     "fullName": "Padokazzz/homelab-panel",
     "projectId": "homelab-panel",
     "priority": 100,
-    "category": "project"
+    "codePriority": 60,
+    "category": "project",
+    "allowedPathPatterns": [
+      "README.md",
+      "AGENTS.md",
+      "GUIA-CICD.md",
+      "docs/**",
+      "src/**",
+      "tests/**",
+      "web/src/**",
+      "web/package.json",
+      "web/vite.config.*",
+      "web/tsconfig*.json",
+      "HomelabPanel.sln",
+      "Dockerfile",
+      "deploy/**",
+      ".github/workflows/**"
+    ],
+    "excludedPathPatterns": [
+      "web/public/**",
+      "PROMPT-DESENVOLVIMENTO.md"
+    ]
   },
   {
     "fullName": "Padokazzz/minecraft-panel",
     "projectId": "minecraft-panel",
     "priority": 100,
-    "category": "project"
+    "codePriority": 60,
+    "category": "project",
+    "allowedPathPatterns": [
+      "README.md",
+      "AUDITORIA-VISUAL.md",
+      "DIAGNOSTICO-UPDATE.md",
+      "docs/**",
+      "backend/**",
+      "frontend/src/**",
+      "frontend/package.json",
+      "frontend/vite.config.*",
+      "frontend/tsconfig*.json",
+      "deploy/**",
+      "LICENSE"
+    ],
+    "excludedPathPatterns": []
   },
   {
     "fullName": "Padokazzz/banguela-api",
     "projectId": "banguela-api",
     "priority": 100,
-    "category": "project"
+    "codePriority": 60,
+    "category": "project",
+    "allowedPathPatterns": [
+      "README.md",
+      "AGENTS.md",
+      "API-CONTRACT.md",
+      "BANGUELA-API.md",
+      "knowledge/**",
+      "rag/**",
+      "src/**",
+      "tests/**",
+      "tools/**",
+      "Banguela.slnx",
+      "Dockerfile",
+      "docker-compose.yml",
+      "deploy/**",
+      ".github/workflows/**"
+    ],
+    "excludedPathPatterns": [
+      "AGENTS.md",
+      "knowledge/knowledge.json",
+      "knowledge/balloons.json",
+      "knowledge/github/allowlist.json",
+      "knowledge/github/denylist.json",
+      "knowledge/github/README.md",
+      "knowledge/github/github-docs.json",
+      "knowledge/github/sync-manifest.json"
+    ]
   },
   {
     "fullName": "Padokazzz/Padokazzz",
     "projectId": null,
     "priority": 80,
-    "category": "profile"
+    "codePriority": 60,
+    "category": "profile",
+    "allowedPathPatterns": [
+      "README.md"
+    ],
+    "excludedPathPatterns": []
+  },
+  {
+    "fullName": "Padokazzz/netcore",
+    "projectId": "netcore",
+    "priority": 45,
+    "codePriority": 30,
+    "category": "legacy-study",
+    "allowedPathPatterns": [
+      "README.md",
+      "src/**",
+      "**/*.cs",
+      "**/*.csproj"
+    ],
+    "excludedPathPatterns": []
+  },
+  {
+    "fullName": "Padokazzz/botpress-extension",
+    "projectId": "botpress-extension",
+    "priority": 45,
+    "codePriority": 30,
+    "category": "legacy-study",
+    "allowedPathPatterns": [
+      "README.md",
+      "src/**",
+      "package.json"
+    ],
+    "excludedPathPatterns": []
+  },
+  {
+    "fullName": "Padokazzz/j81-linux",
+    "projectId": "j81-linux",
+    "priority": 45,
+    "codePriority": 30,
+    "category": "legacy-study",
+    "allowedPathPatterns": [
+      "README.md",
+      "docs/**",
+      "scripts/**",
+      "**/*.sh"
+    ],
+    "excludedPathPatterns": []
+  },
+  {
+    "fullName": "Padokazzz/to-do-list",
+    "projectId": "to-do-list",
+    "priority": 45,
+    "codePriority": 30,
+    "category": "legacy-study",
+    "allowedPathPatterns": [
+      "README.md",
+      "src/**",
+      "package.json"
+    ],
+    "excludedPathPatterns": []
+  },
+  {
+    "fullName": "Padokazzz/Cadastro-de-usuario",
+    "projectId": "cadastro-de-usuario",
+    "priority": 45,
+    "codePriority": 30,
+    "category": "legacy-study",
+    "allowedPathPatterns": [
+      "README.md",
+      "src/**",
+      "package.json"
+    ],
+    "excludedPathPatterns": []
+  },
+  {
+    "fullName": "Padokazzz/Cadastro-de-usuario-front-end",
+    "projectId": "cadastro-de-usuario-front-end",
+    "priority": 45,
+    "codePriority": 30,
+    "category": "legacy-study",
+    "allowedPathPatterns": [
+      "README.md",
+      "src/**",
+      "package.json"
+    ],
+    "excludedPathPatterns": []
   }
 ]

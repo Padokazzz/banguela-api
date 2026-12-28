@@ -21,4 +21,6 @@ public sealed record KnowledgeChunk(
     string? PublicUrl = null,
     string? Language = null,
     string? License = null,
-    int? Priority = null);
+    int? Priority = null,
+    string? Symbol = null,
+    int? LineNumber = null);

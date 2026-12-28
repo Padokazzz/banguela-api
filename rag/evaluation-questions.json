@@ -45,6 +45,11 @@
     "expectedChunkIds": ["project:fintrack-rabbitmq"]
   },
   {
+    "question": "Onde está definido TechStack no Portfolio?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["github-code:portfolio:84c6d53b04079df0"]
+  },
+  {
     "question": "Quais tecnologias formam a stack e para que servem?",
     "locale": "pt-BR",
     "expectedChunkIds": ["profile:stack"]

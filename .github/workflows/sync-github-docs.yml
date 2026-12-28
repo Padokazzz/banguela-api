@@ -1,4 +1,4 @@
-name: Sync public GitHub documentation
+name: Sync approved public GitHub knowledge
 
 on:
   workflow_dispatch:
@@ -18,10 +18,10 @@ jobs:
         with:
           python-version: 3.12
 
-      - name: Test synchronization filters
+      - name: Test synchronization and source filters
         run: python -m unittest discover -s tools -v
 
-      - name: Synchronize allowlisted public documentation
+      - name: Synchronize allowlisted public knowledge
         run: python tools/sync_github_docs.py
 
       - name: Upload knowledge snapshot for review
