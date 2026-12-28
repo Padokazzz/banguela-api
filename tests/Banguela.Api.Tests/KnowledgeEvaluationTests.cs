@@ -10,11 +10,13 @@ public sealed class KnowledgeEvaluationTests : IClassFixture<TestWebApplicationF
 {
     private readonly QuestionAnalyzer _analyzer;
     private readonly HybridKnowledgeSearch _search;
+    private readonly KnowledgeBase _knowledgeBase;
 
     public KnowledgeEvaluationTests(TestWebApplicationFactory factory)
     {
         _analyzer = factory.Services.GetRequiredService<QuestionAnalyzer>();
         _search = factory.Services.GetRequiredService<HybridKnowledgeSearch>();
+        _knowledgeBase = factory.Services.GetRequiredService<KnowledgeBase>();
     }
 
     [Fact]
@@ -60,5 +62,64 @@ public sealed class KnowledgeEvaluationTests : IClassFixture<TestWebApplicationF
         var results = _search.Search(analyzed, request);
 
         Assert.DoesNotContain(results, result => result.Chunk.Visibility == "chat-only");
+    }
+
+    [Fact]
+    public void Repository_chunks_are_public_allowlisted_and_commit_pinned()
+    {
+        var allowlistPath = Path.Combine(AppContext.BaseDirectory, "knowledge", "github", "allowlist.json");
+        using var allowlistDocument = JsonDocument.Parse(File.ReadAllText(allowlistPath));
+        var allowedRepositories = allowlistDocument.RootElement
+            .EnumerateArray()
+            .Select(repository => repository.GetProperty("fullName").GetString())
+            .ToHashSet(StringComparer.Ordinal);
+        var repositoryChunks = _knowledgeBase.Chunks
+            .Where(chunk => chunk.Trust == "public-repository")
+            .ToArray();
+
+        Assert.NotEmpty(repositoryChunks);
+        foreach (var chunk in repositoryChunks)
+        {
+            Assert.Contains(chunk.Repository, allowedRepositories);
+            Assert.Equal("github-doc", chunk.Type);
+            Assert.Equal("chat-and-page", chunk.Visibility);
+            Assert.Matches("^[a-f0-9]{40}$", chunk.CommitSha!);
+            Assert.StartsWith($"https://github.com/{chunk.Repository}/blob/{chunk.CommitSha}/", chunk.PublicUrl);
+        }
+    }
+
+    [Fact]
+    public void Public_repository_docs_are_not_used_to_answer_protected_profile_facts()
+    {
+        var request = new ChatRequest("evaluation-session", "Qual a pretensão salarial?", "pt-BR");
+        var analyzed = _analyzer.Analyze(request, []);
+
+        Assert.DoesNotContain(analyzed.AllowedChunks, chunk => chunk.Trust == "public-repository");
+        Assert.Contains(analyzed.AllowedChunks, chunk => chunk.Id == "profile:salary");
+    }
+
+    [Fact]
+    public void Direct_salary_question_retrieves_only_the_approved_salary_chunk()
+    {
+        var request = new ChatRequest("evaluation-session", "Quanto ele cobra?", "pt-BR");
+        var analyzed = _analyzer.Analyze(request, []);
+        var results = _search.Search(analyzed, request);
+
+        Assert.Equal(QuestionIntent.Salary, analyzed.Intent);
+        Assert.Collection(analyzed.AllowedChunks, chunk => Assert.Equal("profile:salary", chunk.Id));
+        Assert.Contains(results, result => result.Chunk.Id == "profile:salary");
+    }
+
+    [Fact]
+    public void Public_repository_docs_can_be_retrieved_for_a_project_question()
+    {
+        var request = new ChatRequest("evaluation-session", "Como funciona a arquitetura do FinTrack?", "pt-BR");
+        var analyzed = _analyzer.Analyze(request, []);
+        var results = _search.Search(analyzed, request);
+
+        Assert.Contains(
+            results,
+            result => result.Chunk.Trust == "public-repository"
+                     && result.Chunk.Repository == "Padokazzz/FinTrack");
     }
 }

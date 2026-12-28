@@ -57,6 +57,16 @@ public sealed class RagAnswerTests : IClassFixture<TestWebApplicationFactory>
     }
 
     [Fact]
+    public async Task Chat_explains_each_named_technology_when_question_asks_about_multiple()
+    {
+        var response = await AskAsync("Explique PostgreSQL e RabbitMQ: para que servem e dê um exemplo de cada.");
+
+        Assert.Contains("PostgreSQL", response.Reply, StringComparison.Ordinal);
+        Assert.Contains("RabbitMQ", response.Reply, StringComparison.Ordinal);
+        Assert.Contains("Exemplo", response.Reply, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public async Task Chat_explains_csharp_and_dotnet_when_question_uses_csharp_symbol()
     {
         var response = await AskAsync("O que é C# e para que serve? Dê um exemplo.");
@@ -73,6 +83,14 @@ public sealed class RagAnswerTests : IClassFixture<TestWebApplicationFactory>
 
         Assert.Contains("container", response.Reply, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("Banguela API", response.Reply, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Chat_cites_public_repository_docs_for_project_architecture_questions()
+    {
+        var response = await AskAsync("Como funciona a arquitetura do FinTrack?");
+
+        Assert.Contains("https://github.com/Padokazzz/FinTrack/blob/", response.Reply, StringComparison.Ordinal);
     }
 
     [Fact]

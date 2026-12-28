@@ -1,0 +1,35 @@
+name: Sync public GitHub documentation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: 3.12
+
+      - name: Test synchronization filters
+        run: python -m unittest discover -s tools -v
+
+      - name: Synchronize allowlisted public documentation
+        run: python tools/sync_github_docs.py
+
+      - name: Upload knowledge snapshot for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: banguela-public-github-knowledge
+          path: |
+            knowledge/github/github-docs.json
+            knowledge/github/sync-manifest.json
+          if-no-files-found: error
+          retention-days: 7

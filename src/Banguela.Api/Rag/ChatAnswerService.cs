@@ -176,8 +176,29 @@ public sealed class ChatAnswerService(
         IReadOnlyList<KnowledgeSearchResult> results,
         AnalyzedQuestion question)
     {
+        if (question.Intent == QuestionIntent.Stack)
+        {
+            var requestedStackChunkIds = question.AllowedChunks
+                .Where(chunk => chunk.Type == "stack")
+                .Where(chunk => chunk.Aliases.Any(alias => MentionsTerm(question.Normalized, alias)))
+                .Select(chunk => chunk.Id)
+                .ToHashSet(StringComparer.Ordinal);
+            if (requestedStackChunkIds.Count > 1)
+            {
+                var matchingResults = results
+                    .Where(result => requestedStackChunkIds.Contains(result.Chunk.Id))
+                    .Take(2)
+                    .ToArray();
+                if (matchingResults.Length > 1)
+                {
+                    return matchingResults;
+                }
+            }
+
+            return results.Take(1).ToArray();
+        }
+
         if (question.Intent is QuestionIntent.Profile
-            or QuestionIntent.Stack
             or QuestionIntent.Language
             or QuestionIntent.Education
             or QuestionIntent.Certifications
@@ -197,6 +218,12 @@ public sealed class ChatAnswerService(
             .Where(result => question.ProjectId is null || result.Chunk.ProjectId == question.ProjectId)
             .Take(2)
             .ToArray();
+    }
+
+    private static bool MentionsTerm(string normalizedQuestion, string term)
+    {
+        var normalizedTerm = QuestionAnalyzer.Normalize(term);
+        return $" {normalizedQuestion} ".Contains($" {normalizedTerm} ", StringComparison.Ordinal);
     }
 
     private static PageAction ActionFor(

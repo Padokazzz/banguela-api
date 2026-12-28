@@ -37,6 +37,14 @@ public sealed class HybridKnowledgeSearch : IDisposable
                 return [];
             }
 
+            if (question.Intent == QuestionIntent.Salary)
+            {
+                var salary = question.AllowedChunks.SingleOrDefault(chunk => chunk.Id == "profile:salary");
+                return salary is null
+                    ? []
+                    : [new KnowledgeSearchResult(salary, 1f, 1f, 1f)];
+            }
+
             var allowedIds = question.AllowedChunks.Select(chunk => chunk.Id).ToHashSet(StringComparer.Ordinal);
             var queryVector = CharacterNgramVectorizer.Create(question.Normalized);
             var candidates = new Dictionary<string, Candidate>(StringComparer.Ordinal);
@@ -107,11 +115,9 @@ public sealed class HybridKnowledgeSearch : IDisposable
             SELECT id, bm25(chunk_fts, 0.0, 4.0, 1.0, 3.0, 3.0)
             FROM chunk_fts
             WHERE chunk_fts MATCH $query
-            ORDER BY bm25(chunk_fts, 0.0, 4.0, 1.0, 3.0, 3.0)
-            LIMIT $limit;
+            ORDER BY bm25(chunk_fts, 0.0, 4.0, 1.0, 3.0, 3.0);
             """;
         command.Parameters.AddWithValue("$query", match);
-        command.Parameters.AddWithValue("$limit", CandidateLimit);
 
         using var reader = command.ExecuteReader();
         var rank = 0;
@@ -127,6 +133,10 @@ public sealed class HybridKnowledgeSearch : IDisposable
             var candidate = GetCandidate(id, candidates);
             candidate.LexicalRank = rank;
             candidate.LexicalScore = 1f / (1f + MathF.Abs((float)reader.GetDouble(1)));
+            if (rank == CandidateLimit)
+            {
+                break;
+            }
         }
     }
 
@@ -160,6 +170,10 @@ public sealed class HybridKnowledgeSearch : IDisposable
         var chunk = _chunks[candidate.Id];
         var score = (ReciprocalRank(candidate.LexicalRank) * 0.65f
                      + ReciprocalRank(candidate.VectorRank) * 0.35f) * 2f;
+        if (chunk.Trust == "public-repository")
+        {
+            score *= 0.4f + Math.Clamp((chunk.Priority ?? 80) / 100f, 0f, 1f) * 0.3f;
+        }
 
         if (question.ProjectId is not null && chunk.ProjectId == question.ProjectId)
         {

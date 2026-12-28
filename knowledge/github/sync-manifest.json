@@ -1,0 +1,126 @@
+{
+  "syncedAt": "2026-12-28T03:37:52.221319+00:00",
+  "source": "GitHub unauthenticated public API and raw.githubusercontent.com",
+  "repositories": [
+    {
+      "fullName": "Padokazzz/Portfolio",
+      "commitSha": "c0b95b74a788e795685e70c84921d0283b29a661",
+      "defaultBranch": "main",
+      "language": "TypeScript",
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/Portfolio",
+      "includedPaths": [
+        "README.md",
+        "docs/documento.md",
+        "docs/seo-indexacao.md"
+      ],
+      "chunkCount": 49
+    },
+    {
+      "fullName": "Padokazzz/elite-dev-leilao-online",
+      "commitSha": "621423f9ad94e656d037b37494d1165b024414c2",
+      "defaultBranch": "main",
+      "language": "Python",
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/elite-dev-leilao-online",
+      "includedPaths": [
+        "README.md"
+      ],
+      "chunkCount": 29
+    },
+    {
+      "fullName": "Padokazzz/FinTrack",
+      "commitSha": "cd13deacdd3cf49c594cfcb5902246610910f9eb",
+      "defaultBranch": "main",
+      "language": "C#",
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/FinTrack",
+      "includedPaths": [
+        "README.md",
+        "docs/FINANCIAL_PROJECTIONS.md",
+        "docs/FINTRACK_ARCHITECTURE.md",
+        "docs/FINTRACK_EXPANSION_SPEC.md",
+        "docs/GAMIFICATION_RULES.md",
+        "docs/IMPLEMENTATION_CHECKLIST.md",
+        "docs/INVESTMENTS_AND_MARKET.md",
+        "docs/LOCAL_DOCKER_SETUP.md",
+        "docs/TESTING_STRATEGY.md"
+      ],
+      "chunkCount": 229
+    },
+    {
+      "fullName": "Padokazzz/fintrack-web",
+      "commitSha": "9ad74d952e1f2e5a75d0396e927a704a933001d0",
+      "defaultBranch": "main",
+      "language": "TypeScript",
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/fintrack-web",
+      "includedPaths": [
+        "README.md"
+      ],
+      "chunkCount": 30
+    },
+    {
+      "fullName": "Padokazzz/mtg-proxy-printer",
+      "commitSha": "decf725048acffa508f4bce162096bf6cc5836b0",
+      "defaultBranch": "main",
+      "language": "Python",
+      "license": "MIT",
+      "publicUrl": "https://github.com/Padokazzz/mtg-proxy-printer",
+      "includedPaths": [
+        "README.md",
+        "docs/PRINTING.md"
+      ],
+      "chunkCount": 19
+    },
+    {
+      "fullName": "Padokazzz/homelab-panel",
+      "commitSha": "6a50ff22621e2fb38a8f9ac3b6eaf654d13047cb",
+      "defaultBranch": "main",
+      "language": "C#",
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/homelab-panel",
+      "includedPaths": [
+        "README.md"
+      ],
+      "chunkCount": 17
+    },
+    {
+      "fullName": "Padokazzz/minecraft-panel",
+      "commitSha": "2fe9e64880fc02c80e5522d6e28d03d1b9520a69",
+      "defaultBranch": "main",
+      "language": "TypeScript",
+      "license": "MIT",
+      "publicUrl": "https://github.com/Padokazzz/minecraft-panel",
+      "includedPaths": [
+        "README.md"
+      ],
+      "chunkCount": 21
+    },
+    {
+      "fullName": "Padokazzz/banguela-api",
+      "commitSha": "031b713f31c13cf5f0260d181ea78e44027f7518",
+      "defaultBranch": "main",
+      "language": "C#",
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/banguela-api",
+      "includedPaths": [
+        "README.md"
+      ],
+      "chunkCount": 8
+    },
+    {
+      "fullName": "Padokazzz/Padokazzz",
+      "commitSha": "2d02faf6abeb1c2cbec2dcd97f97ba00a25b7cb6",
+      "defaultBranch": "main",
+      "language": null,
+      "license": null,
+      "publicUrl": "https://github.com/Padokazzz/Padokazzz",
+      "includedPaths": [
+        "README.md"
+      ],
+      "chunkCount": 16
+    }
+  ],
+  "chunkCount": 418
+}

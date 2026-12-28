@@ -14,4 +14,11 @@ public sealed record KnowledgeChunk(
     string Trust,
     string[] Tags,
     string[] Aliases,
-    string[] Suggestions);
+    string[] Suggestions,
+    string? Repository = null,
+    string? RepositoryPath = null,
+    string? CommitSha = null,
+    string? PublicUrl = null,
+    string? Language = null,
+    string? License = null,
+    int? Priority = null);

@@ -1,0 +1,49 @@
+{
+  "maxFileBytes": 262144,
+  "maxFilesPerRepository": 30,
+  "excludedPathPatterns": [
+    ".env",
+    ".env.*",
+    "**/.env",
+    "**/.env.*",
+    "**/*.pem",
+    "**/*.pfx",
+    "**/*.key",
+    "**/*.db",
+    "**/*.sqlite",
+    "**/*.sqlite3",
+    "**/node_modules/**",
+    "**/bin/**",
+    "**/obj/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/.git/**",
+    "**/vendor/**",
+    "**/generated/**"
+  ],
+  "secretPatterns": [
+    "(?i)\\bgithub_pat_[A-Za-z0-9_]{20,}\\b",
+    "(?i)\\bgh[pousr]_[A-Za-z0-9]{20,}\\b",
+    "\\bAKIA[0-9A-Z]{16}\\b",
+    "-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
+    "(?i)\\b(?:api[_-]?key|access[_-]?token|password|secret)\\s*[:=]\\s*[\"'][^\"'<>\\s]{16,}[\"']",
+    "(?i)\\b(?:postgres(?:ql)?|mysql|mongodb(?:\\+srv)?)://[^/\\s:@]+:[^@\\s]{8,}@"
+  ],
+  "restrictedContentPatterns": [
+    "(?i)barriga grande de vermes",
+    "(?i)corte de faca",
+    "(?i)problema renal",
+    "(?i)lugar seguro dele",
+    "(?i)tatuou o banguela",
+    "(?i)belly swollen with worms",
+    "(?i)knife cut",
+    "(?i)kidney problem",
+    "(?i)safe place",
+    "(?i)tattooed banguela"
+  ],
+  "personalDataPatterns": [
+    "(?i)\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b",
+    "(?i)(?:phone|telephone|tel|whatsapp|celular|telefone)[^A-Za-z0-9]{0,20}\\+?[0-9][0-9(). -]{7,}[0-9]"
+  ]
+}

@@ -101,9 +101,12 @@ public sealed class QuestionAnalyzer(KnowledgeBase knowledgeBase)
         var expandedTokens = tokens.Concat(aliases).ToHashSet(StringComparer.Ordinal);
         var allowed = knowledgeBase.Chunks
             .Where(chunk => !excludedChunkIds.Contains(chunk.Id, StringComparer.Ordinal))
-            .Where(chunk => chunk.Trust == "approved")
-            .Where(chunk => chunk.Visibility is "chat-and-page" or "chat-only"
-                            || intent == QuestionIntent.Salary && chunk.Id == "profile:salary")
+            .Where(chunk => chunk.Trust == "approved"
+                            || chunk.Trust == "public-repository"
+                            && intent is QuestionIntent.Stack or QuestionIntent.Project)
+            .Where(chunk => intent == QuestionIntent.Salary
+                ? chunk.Id == "profile:salary"
+                : chunk.Visibility is "chat-and-page" or "chat-only")
             .ToArray();
 
         return new AnalyzedQuestion(

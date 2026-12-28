@@ -325,7 +325,7 @@ A inteligência vem da arquitetura, não de um modelo gigante:
 
 ### 10.1 Fontes indexáveis
 
-Indexar somente conteúdo aprovado e versionado:
+Indexar somente conteúdo aprovado e versionado. A primeira integração de documentação pública está restrita à allowlist em `knowledge/github/allowlist.json`:
 
 - `AGENTS.md` do portfólio e da Banguela API.
 - Perfil, trajetória, stack, certificações e limites de honestidade.
@@ -335,6 +335,10 @@ Indexar somente conteúdo aprovado e versionado:
 - README públicos dos repositórios do Leonardo.
 - História do Banguela, marcada como visível somente no chat.
 - Regras de jogos, balões e sugestões.
+
+O sincronizador atual lê apenas README da raiz e Markdown em `docs/` dos nove repositórios públicos explicitamente listados. Confere `private: false` na API pública antes de ler a árvore, fixa cada URL a um commit SHA, limita quantidade/tamanho e rejeita caminhos proibidos, credenciais e trechos da história chat-only. O workflow manual entrega snapshot como artefato para revisão; não cria commit nem promove automaticamente um novo fato. O corpus é carregado no índice FTS5/vetorial com `trust: public-repository`, com peso inferior ao conteúdo curado e sem acesso a intenções de fatos protegidos.
+
+O pipeline não indexa código, issues, pull requests, conteúdo privado, arquivo gerado ou dados de conversa. A allowlist atual não autoriza os repositórios da segunda leva nem qualquer repositório de cliente. O manifesto registra SHA e licença; `license: null` significa que o GitHub não declarou licença, não que o projeto tenha licença aberta.
 
 Nunca indexar segredo, conversa privada, dado pessoal, currículo com dado sensível, token, senha, e-mail privado de terceiro ou documento não aprovado.
 
@@ -651,6 +655,8 @@ O `README.md` deste repositório também é prova de trabalho. Contar o problema
 
 ### Etapa 6 — Evolução opcional
 
+- Sincronizar README/docs dos repositórios públicos da allowlist, com revisão do diff antes de atualizar o índice versionado.
+- Ingerir código selecionado e criar guias curados por stack somente após aprovação e avaliação de qualidade/privacidade.
 - Painel simples de perguntas frequentes e lacunas de conhecimento.
 - Melhorias de intenção e recuperação a partir de conversas reais anonimizadas e aprovadas.
 - Reordenador local pequeno ou modelo generativo local somente se couber no homelab, sem custo recorrente e passar nos testes de fato.

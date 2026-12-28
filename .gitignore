@@ -13,6 +13,9 @@
 **/secrets.json
 *.pfx
 *.key
+.cache/
+__pycache__/
+*.py[cod]
 
 # Local runtime data
 /data/

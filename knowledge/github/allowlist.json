@@ -1,0 +1,56 @@
+[
+  {
+    "fullName": "Padokazzz/Portfolio",
+    "projectId": null,
+    "priority": 90,
+    "category": "portfolio"
+  },
+  {
+    "fullName": "Padokazzz/elite-dev-leilao-online",
+    "projectId": "leilao-online",
+    "priority": 100,
+    "category": "project"
+  },
+  {
+    "fullName": "Padokazzz/FinTrack",
+    "projectId": "fintrack",
+    "priority": 100,
+    "category": "project"
+  },
+  {
+    "fullName": "Padokazzz/fintrack-web",
+    "projectId": "fintrack",
+    "priority": 100,
+    "category": "project"
+  },
+  {
+    "fullName": "Padokazzz/mtg-proxy-printer",
+    "projectId": "mtg-proxy-printer",
+    "priority": 100,
+    "category": "project"
+  },
+  {
+    "fullName": "Padokazzz/homelab-panel",
+    "projectId": "homelab-panel",
+    "priority": 100,
+    "category": "project"
+  },
+  {
+    "fullName": "Padokazzz/minecraft-panel",
+    "projectId": "minecraft-panel",
+    "priority": 100,
+    "category": "project"
+  },
+  {
+    "fullName": "Padokazzz/banguela-api",
+    "projectId": "banguela-api",
+    "priority": 100,
+    "category": "project"
+  },
+  {
+    "fullName": "Padokazzz/Padokazzz",
+    "projectId": null,
+    "priority": 80,
+    "category": "profile"
+  }
+]
