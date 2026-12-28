@@ -50,8 +50,17 @@ public sealed class QuestionAnalyzer(KnowledgeBase knowledgeBase)
         ]),
         (QuestionIntent.Resume, ["curriculo", "resume", "cv"]),
         (QuestionIntent.Games, ["jogar", "jogo", "enigmas", "quiz", "play a game"]),
-        (QuestionIntent.Stack, ["stack", "tecnologias", "tecnologia", "ferramentas"]),
+        (QuestionIntent.Stack, [
+            "stack", "tecnologias", "tecnologia", "ferramentas", "technology", "technologies", "tools"
+        ]),
         (QuestionIntent.Profile, ["quem e leonardo", "sobre leonardo", "perfil", "who is leonardo"])
+    ];
+
+    private static readonly string[] StackExplanationPhrases =
+    [
+        "para que serve", "pra que serve", "o que e", "o que faz", "como funciona",
+        "explica", "explique", "exemplo", "what is", "what does", "how does",
+        "explain", "example", "why use"
     ];
 
     private static readonly HashSet<string> StopWords = new(StringComparer.Ordinal)
@@ -72,7 +81,8 @@ public sealed class QuestionAnalyzer(KnowledgeBase knowledgeBase)
         ["codefi"] = ["codefy"],
         ["fluter"] = ["flutter"],
         ["reactjs"] = ["react"],
-        ["csharp"] = ["dotnet", "csharp"],
+        ["csharp"] = ["dotnet", "aspnet"],
+        ["aspnet"] = ["dotnet", "csharp"],
         ["dotnet"] = ["csharp", "aspnet"]
     };
 
@@ -108,7 +118,11 @@ public sealed class QuestionAnalyzer(KnowledgeBase knowledgeBase)
 
     public static string Normalize(string value)
     {
-        var decomposed = value.ToLowerInvariant().Normalize(NormalizationForm.FormD);
+        var canonicalized = value
+            .Replace("C#", "csharp", StringComparison.OrdinalIgnoreCase)
+            .Replace("ASP.NET", "aspnet", StringComparison.OrdinalIgnoreCase)
+            .Replace(".NET", " dotnet ", StringComparison.OrdinalIgnoreCase);
+        var decomposed = canonicalized.ToLowerInvariant().Normalize(NormalizationForm.FormD);
         var builder = new StringBuilder(decomposed.Length);
 
         foreach (var character in decomposed)
@@ -132,9 +146,27 @@ public sealed class QuestionAnalyzer(KnowledgeBase knowledgeBase)
             }
         }
 
+        if (IsStackExplanation(normalized))
+        {
+            return QuestionIntent.Stack;
+        }
+
         return FindProject(normalized) is not null
             ? QuestionIntent.Project
             : QuestionIntent.General;
+    }
+
+    private bool IsStackExplanation(string normalized)
+    {
+        if (!StackExplanationPhrases.Any(phrase => ContainsPhrase(normalized, phrase)))
+        {
+            return false;
+        }
+
+        return knowledgeBase.Chunks
+            .Where(chunk => chunk.Type == "stack")
+            .SelectMany(chunk => chunk.Tags.Concat(chunk.Aliases))
+            .Any(term => ContainsPhrase(normalized, term));
     }
 
     private string? FindProject(string normalized)
@@ -160,7 +192,10 @@ public sealed class QuestionAnalyzer(KnowledgeBase knowledgeBase)
         }
 
         var normalized = Normalize(request.Message ?? string.Empty);
-        var englishMarkers = new[] { "what", "who", "does", "tell me", "show me", "is he", "his " };
+        var englishMarkers = new[]
+        {
+            "what", "who", "does", "tell me", "show me", "is he", "his ", "explain", "example", "how", "why"
+        };
         var portugueseMarkers = new[] { "ele", "ela", "sobre", "qual", "me conta", "projeto" };
 
         return englishMarkers.Count(marker => ContainsPhrase(normalized, marker))

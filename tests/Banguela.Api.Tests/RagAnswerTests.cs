@@ -44,6 +44,47 @@ public sealed class RagAnswerTests : IClassFixture<TestWebApplicationFactory>
     }
 
     [Fact]
+    public async Task Chat_explains_the_stack_with_approved_project_examples()
+    {
+        var response = await AskAsync("Quais tecnologias formam a stack e para que servem?");
+
+        Assert.Contains("C#/.NET", response.Reply, StringComparison.Ordinal);
+        Assert.Contains("React/TypeScript", response.Reply, StringComparison.Ordinal);
+        Assert.Contains("Flutter/Dart", response.Reply, StringComparison.Ordinal);
+        Assert.Contains("MTG Proxy Printer", response.Reply, StringComparison.Ordinal);
+        Assert.Contains("Node.js e SQL Server", response.Reply, StringComparison.Ordinal);
+        Assert.Contains("não tenho um projeto específico aprovado", response.Reply, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Chat_explains_csharp_and_dotnet_when_question_uses_csharp_symbol()
+    {
+        var response = await AskAsync("O que é C# e para que serve? Dê um exemplo.");
+
+        Assert.Contains("ASP.NET Core", response.Reply, StringComparison.Ordinal);
+        Assert.Contains("API de finanças", response.Reply, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Banguela API", response.Reply, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Chat_explains_docker_in_basic_english()
+    {
+        var response = await AskAsync("What is Docker used for? Give an example.", "en");
+
+        Assert.Contains("container", response.Reply, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Banguela API", response.Reply, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Chat_detects_english_explanation_without_locale_hint()
+    {
+        var response = await AskAsync("Explain Docker and give an example.");
+
+        Assert.Contains("Docker packages", response.Reply, StringComparison.Ordinal);
+        Assert.DoesNotContain("Docker empacota", response.Reply, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Chat_reports_education_as_paused()
     {
         var response = await AskAsync("A faculdade está concluída?");

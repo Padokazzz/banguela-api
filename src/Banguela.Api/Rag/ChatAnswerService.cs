@@ -270,6 +270,15 @@ public sealed class ChatAnswerService(
             QuestionIntent.Contact => isEnglish
                 ? [new("Explore projects", "Show me the projects")]
                 : [new("Explorar projetos", "Quais projetos ele fez?")],
+            QuestionIntent.Stack => isEnglish
+                ? [
+                    new("Explain Docker", "What is Docker used for?"),
+                    new("Explain React", "How does React work?")
+                ]
+                : [
+                    new("Entender Docker", "Para que serve Docker?"),
+                    new("Entender React", "Como o React funciona?")
+                ],
             QuestionIntent.Blog => isEnglish
                 ? [new("Leonardo's profile", "Who is Leonardo?")]
                 : [new("Conhecer o Leonardo", "Quem é o Leonardo?")],

@@ -32,9 +32,9 @@
   {
     "id": "profile:stack",
     "title": "Stack principal",
-    "content": "Núcleo técnico de Leonardo: C# e ASP.NET Core, React e TypeScript, Flutter e Dart, Node.js, Python, SQL Server, PostgreSQL e Docker.",
-    "answer": "O núcleo técnico é C#/.NET, React/TypeScript, Flutter/Dart, Node.js, Python, SQL Server, PostgreSQL e Docker.",
-    "answerEn": "His core stack is C#/.NET, React/TypeScript, Flutter/Dart, Node.js, Python, SQL Server, PostgreSQL, and Docker.",
+    "content": "Stack é o conjunto de tecnologias que trabalham juntas; cada projeto usa apenas as peças necessárias. O núcleo de Leonardo inclui C# e ASP.NET Core para APIs e serviços, React e TypeScript para interfaces web, Flutter e Dart para apps mobile, Node.js, Python, SQL Server, PostgreSQL e Docker. Exemplos aprovados: FinTrack usa ASP.NET Core, React, PostgreSQL e RabbitMQ; Ludare passou por migração para Flutter; o MTG Proxy Printer é feito em Python; a Banguela API usa ASP.NET Core e Docker. Node.js e SQL Server fazem parte do núcleo técnico, sem projeto específico aprovado para atribuir.",
+    "answer": "Stack é o conjunto de tecnologias que trabalham juntas — não um pacote que precisa aparecer inteiro em todo projeto. C#/.NET cria APIs e serviços (FinTrack e Banguela API); React/TypeScript monta interfaces web (React aparece no FinTrack); Flutter/Dart constrói apps mobile (migração da Ludare); SQL Server e PostgreSQL guardam dados (PostgreSQL no FinTrack); Docker empacota serviços para rodar de modo reproduzível (Banguela API). Python aparece no MTG Proxy Printer e num projeto seletivo com Django. Node.js e SQL Server fazem parte do núcleo, mas não tenho um projeto específico aprovado para atribuir a eles.",
+    "answerEn": "A stack is a set of technologies that work together; no project needs to use every tool. C#/.NET builds APIs and services (FinTrack and Banguela API); React/TypeScript builds web interfaces (React is used in FinTrack); Flutter/Dart builds mobile apps (used in Ludare's migration); SQL Server and PostgreSQL store data (PostgreSQL is used in FinTrack); Docker packages services to run consistently (Banguela API). Python appears in MTG Proxy Printer and a hiring project with Django. Node.js and SQL Server are part of Leonardo's core stack, but I don't have an approved project to attribute to them.",
     "type": "profile",
     "projectId": null,
     "visibility": "chat-and-page",
@@ -62,8 +62,373 @@
       "main technologies"
     ],
     "suggestions": [
-      "projetos",
-      "currículo"
+      "Para que serve Docker?",
+      "Como o React funciona?"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "stack:dotnet",
+    "title": "C# e ASP.NET Core — APIs e serviços",
+    "content": "C# é uma linguagem de programação; ASP.NET Core é uma plataforma para criar APIs HTTP e serviços web em .NET. Exemplo didático: uma API de finanças recebe uma despesa, valida os campos e devolve uma resposta. O FinTrack e a Banguela API usam ASP.NET Core.",
+    "answer": "C# é a linguagem; ASP.NET Core fornece a estrutura para criar APIs e serviços web. Imagine uma API de finanças que recebe uma despesa, confere os campos e devolve um resultado: C# expressa as regras e ASP.NET Core atende a rota HTTP. FinTrack e Banguela API usam ASP.NET Core.",
+    "answerEn": "C# is the programming language; ASP.NET Core is a framework for web APIs and services. Imagine a finance API that receives an expense, checks its fields, and returns a result: C# expresses the rules, and ASP.NET Core handles the HTTP route. FinTrack and Banguela API use ASP.NET Core.",
+    "type": "stack",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-27",
+    "trust": "approved",
+    "tags": [
+      "csharp",
+      "c#",
+      "dotnet",
+      ".net",
+      "aspnet",
+      "asp.net core",
+      "backend",
+      "back-end",
+      "api",
+      "serviço",
+      "serve",
+      "exemplo"
+    ],
+    "aliases": [
+      "c#",
+      "csharp",
+      "c sharp",
+      ".net",
+      "dotnet",
+      "asp.net",
+      "asp.net core",
+      "backend",
+      "api web"
+    ],
+    "suggestions": [
+      "Como o React funciona?",
+      "Para que serve PostgreSQL?"
+    ],
+    "source": "AGENTS.md + BANGUELA-API.md"
+  },
+  {
+    "id": "stack:react-typescript",
+    "title": "React e TypeScript — interfaces web",
+    "content": "React organiza interfaces web em componentes reutilizáveis. TypeScript adiciona tipos ao JavaScript para tornar explícitos os formatos de dados e encontrar alguns erros antes da execução. Exemplo didático: um componente recebe uma lista tipada de despesas e renderiza uma tabela e um total. React é o front-end principal de Leonardo e aparece no FinTrack.",
+    "answer": "React monta interfaces web em componentes reutilizáveis. TypeScript acrescenta tipos ao JavaScript, ajudando a detectar incompatibilidades antes de executar. Exemplo didático: um componente recebe uma lista tipada de despesas e desenha a tabela e o total. React é o front-end principal do Leonardo e aparece no FinTrack.",
+    "answerEn": "React builds web interfaces from reusable components. TypeScript adds types to JavaScript, helping catch data mismatches before runtime. Example: a component receives a typed list of expenses and renders a table and total. React is Leonardo's main front-end and is used in FinTrack.",
+    "type": "stack",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-27",
+    "trust": "approved",
+    "tags": [
+      "react",
+      "reactjs",
+      "typescript",
+      "ts",
+      "javascript",
+      "frontend",
+      "front-end",
+      "interface web",
+      "componentes",
+      "serve",
+      "exemplo"
+    ],
+    "aliases": [
+      "react",
+      "reactjs",
+      "react.js",
+      "typescript",
+      "interface web",
+      "frontend",
+      "front end"
+    ],
+    "suggestions": [
+      "Para que serve C#?",
+      "Como o Flutter funciona?"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "stack:flutter-dart",
+    "title": "Flutter e Dart — aplicativos mobile",
+    "content": "Flutter é um toolkit para construir interfaces de aplicativos; Dart é a linguagem usada com ele. Um mesmo projeto Flutter pode atender mais de uma plataforma mobile. Exemplo didático: criar telas de perfil e conversa para um app. Leonardo trabalhou na migração do app da Ludare para Flutter.",
+    "answer": "Flutter é o toolkit para montar as telas do aplicativo; Dart é a linguagem usada para escrever a lógica. Exemplo: construir as telas de perfil e conversa de um app mobile. Leonardo trabalhou na migração do app da Ludare para Flutter.",
+    "answerEn": "Flutter is a toolkit for building app interfaces; Dart is the language used to write the app logic. For example, you can build profile and chat screens for a mobile app. Leonardo worked on migrating the Ludare app to Flutter.",
+    "type": "stack",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-27",
+    "trust": "approved",
+    "tags": [
+      "flutter",
+      "dart",
+      "mobile",
+      "aplicativo",
+      "app",
+      "migração",
+      "serve",
+      "exemplo"
+    ],
+    "aliases": [
+      "flutter",
+      "dart",
+      "app mobile",
+      "aplicativo mobile",
+      "mobile app"
+    ],
+    "suggestions": [
+      "Como o React funciona?",
+      "Me conta da Ludare."
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "stack:nodejs",
+    "title": "Node.js — JavaScript no servidor",
+    "content": "Node.js é um ambiente de execução que permite usar JavaScript fora do navegador, por exemplo em serviços de servidor, APIs e ferramentas de linha de comando. Exemplo genérico: receber um webhook e validar os dados antes de encaminhar uma tarefa. Node.js faz parte do núcleo técnico de Leonardo; a base aprovada não atribui essa tecnologia a um projeto específico.",
+    "answer": "Node.js permite executar JavaScript no servidor ou em ferramentas de linha de comando. Exemplo genérico: receber um webhook, validar os dados e encaminhar uma tarefa. Node.js faz parte do núcleo do Leonardo, mas não tenho um projeto específico aprovado para atribuir a ele.",
+    "answerEn": "Node.js runs JavaScript on a server or in command-line tools. A generic example is receiving a webhook, validating its data, and forwarding a task. Node.js is part of Leonardo's core stack, but I don't have an approved project to associate it with.",
+    "type": "stack",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-27",
+    "trust": "approved",
+    "tags": [
+      "node",
+      "nodejs",
+      "node.js",
+      "javascript",
+      "servidor",
+      "server",
+      "api",
+      "runtime",
+      "serve",
+      "exemplo"
+    ],
+    "aliases": [
+      "node",
+      "nodejs",
+      "node.js",
+      "javascript no servidor",
+      "server-side javascript"
+    ],
+    "suggestions": [
+      "Para que serve Python?",
+      "Como o Docker funciona?"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "stack:python",
+    "title": "Python — automação e ferramentas",
+    "content": "Python é uma linguagem de uso geral, útil para automação, scripts e aplicativos. Exemplo aprovado: MTG Proxy Printer é um aplicativo desktop Python/PySide6 e CLI que consulta Scryfall e monta PDFs A4 para playtesting. Django foi usado pela primeira vez em um projeto de processo seletivo, com apoio de IA e validação própria; não é experiência profissional.",
+    "answer": "Python é uma linguagem de uso geral, boa para scripts, automação e ferramentas. Exemplo real: MTG Proxy Printer usa Python/PySide6 e Scryfall para montar PDFs A4 de proxies. Django também apareceu num projeto de processo seletivo, com apoio de IA e validação própria — projeto, não experiência profissional.",
+    "answerEn": "Python is a general-purpose language used for scripts, automation, and tools. A real example is MTG Proxy Printer, which uses Python/PySide6 and Scryfall to create A4 proxy PDFs. Django also appeared in a hiring project with AI assistance and personal validation; it was a project, not professional experience.",
+    "type": "stack",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-27",
+    "trust": "approved",
+    "tags": [
+      "python",
+      "django",
+      "pyside6",
+      "automação",
+      "scripts",
+      "scripting",
+      "desktop",
+      "serve",
+      "exemplo"
+    ],
+    "aliases": [
+      "python",
+      "django",
+      "pyside6",
+      "mtg proxy printer",
+      "automação com python",
+      "python automation"
+    ],
+    "suggestions": [
+      "Me conta do MTG Proxy Printer.",
+      "Para que serve Node.js?"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "stack:sql-server",
+    "title": "SQL Server — banco de dados relacional",
+    "content": "SQL Server é um sistema de banco de dados relacional. Ele organiza dados em tabelas relacionadas e permite consultar e alterar essas informações com SQL. Exemplo genérico: tabelas de clientes e pedidos ligadas por identificadores. SQL Server integra o núcleo técnico de Leonardo, sem projeto específico aprovado para atribuir.",
+    "answer": "SQL Server é um banco relacional: organiza informações em tabelas e usa SQL para consultar e alterar dados. Exemplo genérico: uma tabela de clientes ligada a outra de pedidos. Ele faz parte do núcleo técnico do Leonardo, mas não tenho um projeto específico aprovado para associá-lo.",
+    "answerEn": "SQL Server is a relational database: it organizes information in tables and uses SQL to query and change data. A generic example is a customers table linked to an orders table. It is part of Leonardo's core stack, but I don't have an approved project to associate it with.",
+    "type": "stack",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-27",
+    "trust": "approved",
+    "tags": [
+      "sql server",
+      "sqlserver",
+      "banco",
+      "database",
+      "relacional",
+      "tabelas",
+      "query",
+      "serve",
+      "exemplo"
+    ],
+    "aliases": [
+      "sql server",
+      "sqlserver",
+      "banco relacional",
+      "relational database"
+    ],
+    "suggestions": [
+      "Para que serve PostgreSQL?",
+      "Como o C# se conecta a uma API?"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "stack:postgresql",
+    "title": "PostgreSQL — banco de dados relacional",
+    "content": "PostgreSQL é um sistema de banco de dados relacional para guardar e consultar dados estruturados. Exemplo didático: registrar transações financeiras em tabelas e consultar os totais por período. PostgreSQL é usado no FinTrack.",
+    "answer": "PostgreSQL é um banco relacional para guardar e consultar dados estruturados. Exemplo didático: registrar transações e consultar os totais de um mês. PostgreSQL faz parte do FinTrack, projeto de finanças pessoais do Leonardo.",
+    "answerEn": "PostgreSQL is a relational database for storing and querying structured data. For example, you can record transactions and query a month's totals. PostgreSQL is used in Leonardo's personal-finance project, FinTrack.",
+    "type": "stack",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-27",
+    "trust": "approved",
+    "tags": [
+      "postgres",
+      "postgresql",
+      "banco",
+      "database",
+      "relacional",
+      "tabelas",
+      "fintrack",
+      "serve",
+      "exemplo"
+    ],
+    "aliases": [
+      "postgres",
+      "postgresql",
+      "banco postgresql",
+      "banco relacional"
+    ],
+    "suggestions": [
+      "Para que serve SQL Server?",
+      "Como o RabbitMQ funciona?"
+    ],
+    "source": "AGENTS.md + BANGUELA-API.md"
+  },
+  {
+    "id": "stack:docker",
+    "title": "Docker — execução em containers",
+    "content": "Docker empacota um aplicativo e sua configuração em uma imagem executada como container, ajudando a manter o ambiente de execução reproduzível. Exemplo aprovado: a Banguela API é publicada como imagem Docker e pode ser executada com limite de memória e healthcheck.",
+    "answer": "Docker empacota um aplicativo e sua configuração em uma imagem que roda como container, deixando a execução mais reproduzível entre ambientes. Exemplo real: a Banguela API é publicada como imagem Docker e roda com limite de memória e healthcheck. Não é magia; só evita o clássico “na minha máquina funcionava”.",
+    "answerEn": "Docker packages an app and its configuration into an image that runs as a container, making execution more reproducible across environments. A real example: Banguela API is published as a Docker image and runs with a memory limit and health check. Not magic; it just avoids the classic “it worked on my machine.”",
+    "type": "stack",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-27",
+    "trust": "approved",
+    "tags": [
+      "docker",
+      "container",
+      "containers",
+      "imagem",
+      "deploy",
+      "infraestrutura",
+      "serve",
+      "exemplo"
+    ],
+    "aliases": [
+      "docker",
+      "container",
+      "containerização",
+      "docker image",
+      "container image"
+    ],
+    "suggestions": [
+      "Para que serve C#?",
+      "Como o Docker é usado na Banguela API?"
+    ],
+    "source": "BANGUELA-API.md"
+  },
+  {
+    "id": "stack:rabbitmq",
+    "title": "RabbitMQ — filas e processamento em segundo plano",
+    "content": "RabbitMQ é um message broker que transporta mensagens por filas. Um produtor publica uma tarefa; um worker separado consome e processa sem manter o pedido inicial preso ao trabalho inteiro. Exemplo aprovado: o FinTrack usa RabbitMQ com um worker. Redis é futuro; Kafka é estudo.",
+    "answer": "RabbitMQ é um intermediário de mensagens: um serviço coloca uma tarefa na fila e um worker a processa em segundo plano, desacoplando as partes. Exemplo real: o FinTrack usa RabbitMQ com um worker. Redis está nos planos e Kafka é estudo — não vou misturar os crachás.",
+    "answerEn": "RabbitMQ is a message broker: one service puts a task in a queue and a worker processes it in the background, decoupling the parts. Real example: FinTrack uses RabbitMQ with a worker. Redis is a future plan and Kafka is under study.",
+    "type": "stack",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-27",
+    "trust": "approved",
+    "tags": [
+      "rabbitmq",
+      "rabbit mq",
+      "fila",
+      "filas",
+      "queue",
+      "message broker",
+      "mensageria",
+      "worker",
+      "processamento assíncrono",
+      "serve",
+      "exemplo"
+    ],
+    "aliases": [
+      "rabbitmq",
+      "rabbit mq",
+      "mensageria",
+      "message broker",
+      "fila de mensagens",
+      "worker"
+    ],
+    "suggestions": [
+      "Me explica o FinTrack.",
+      "Qual a diferença entre RabbitMQ e Redis?"
+    ],
+    "source": "AGENTS.md"
+  },
+  {
+    "id": "stack:realtime",
+    "title": "SignalR e WebRTC — comunicação em tempo real",
+    "content": "SignalR ajuda aplicações web a trocar atualizações em tempo real entre servidor e clientes. WebRTC permite comunicação de áudio e vídeo em tempo real entre dispositivos. Exemplo aprovado: Leonardo trabalhou com chat e chamadas usando SignalR/WebRTC na Ludare; isso não é uma afirmação sobre o FinTrack.",
+    "answer": "SignalR ajuda o servidor a enviar atualizações em tempo real, como novas mensagens; WebRTC viabiliza áudio e vídeo entre dispositivos. Na Ludare, Leonardo trabalhou com chat e chamadas usando SignalR/WebRTC. Isso foi na Ludare, não no FinTrack.",
+    "answerEn": "SignalR helps a server send real-time updates, such as new messages; WebRTC enables audio and video between devices. At Ludare, Leonardo worked on chat and calls using SignalR/WebRTC. That was at Ludare, not FinTrack.",
+    "type": "stack",
+    "projectId": null,
+    "visibility": "chat-and-page",
+    "updatedAt": "2026-12-27",
+    "trust": "approved",
+    "tags": [
+      "signalr",
+      "webrtc",
+      "web rtc",
+      "tempo real",
+      "real time",
+      "chat",
+      "chamada",
+      "video",
+      "serve",
+      "exemplo"
+    ],
+    "aliases": [
+      "signalr",
+      "webrtc",
+      "web rtc",
+      "tempo real",
+      "real time communication",
+      "chat em tempo real",
+      "chamada de vídeo"
+    ],
+    "suggestions": [
+      "Me conta da Ludare.",
+      "Para que serve RabbitMQ?"
     ],
     "source": "AGENTS.md"
   },

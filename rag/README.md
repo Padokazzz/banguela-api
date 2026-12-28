@@ -16,6 +16,14 @@ A primeira versão escolhe uma busca vetorial esparsa por hashing de palavras e 
 6. [`ChatAnswerService`](../src/Banguela.Api/Rag/ChatAnswerService.cs) usa o texto aprovado em `answer` ou `answerEn`. Se não houver confiança, admite que não tem uma fonte e oferece outros caminhos. A história do Banguela só é montada em resposta a uma pergunta sobre a história, usando seus três trechos `chat-only`.
 7. A resposta contém sugestões e uma intenção opcional de navegação; apenas o widget executa a ação.
 
+## Explicações de stack
+
+A base separa a visão geral da stack de trechos por tecnologia. As respostas explicam o papel da ferramenta, dão um exemplo didático e, quando existe evidência aprovada, conectam o exemplo a um projeto real. C#/.NET, React/TypeScript, Flutter/Dart, Node.js, Python, SQL Server, PostgreSQL e Docker têm explicações próprias; RabbitMQ, SignalR e WebRTC também são cobertos por aparecerem em projetos aprovados.
+
+Exemplos didáticos não são apresentados como funcionalidades implementadas. Quando a base não associa uma tecnologia a um projeto específico — como Node.js e SQL Server — o Banguela deixa isso explícito. Django permanece identificado como projeto de processo seletivo, não como experiência profissional. O analisador reconhece perguntas como “para que serve”, “o que é” e “dê um exemplo”, além de formas comuns de C# e .NET.
+
+O compositor continua determinístico: escolhe uma resposta curada recuperada da base, sem LLM e sem criar fatos. A avaliação de recuperação em [`evaluation-questions.json`](./evaluation-questions.json) cobre as tecnologias e exemplos.
+
 ## Metadados e privacidade
 
 Cada entrada contém identificador, título, conteúdo pesquisável, respostas em português e inglês, fonte aprovada, tipo, projeto, visibilidade, data, confiança, tags, aliases e sugestões.

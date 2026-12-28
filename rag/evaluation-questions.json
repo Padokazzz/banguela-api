@@ -43,5 +43,65 @@
     "question": "Fintrak e RabbitMQ",
     "locale": "pt-BR",
     "expectedChunkIds": ["project:fintrack-rabbitmq"]
+  },
+  {
+    "question": "Quais tecnologias formam a stack e para que servem?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["profile:stack"]
+  },
+  {
+    "question": "O que é C# e para que serve? Dê um exemplo.",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["stack:dotnet"]
+  },
+  {
+    "question": "Para que serve .NET?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["stack:dotnet"]
+  },
+  {
+    "question": "Como o React funciona? Dê um exemplo.",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["stack:react-typescript"]
+  },
+  {
+    "question": "How does Flutter and Dart fit in?",
+    "locale": "en",
+    "expectedChunkIds": ["stack:flutter-dart"]
+  },
+  {
+    "question": "Para que serve Node.js?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["stack:nodejs"]
+  },
+  {
+    "question": "Explique Python com um exemplo.",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["stack:python"]
+  },
+  {
+    "question": "O que é SQL Server?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["stack:sql-server"]
+  },
+  {
+    "question": "What is PostgreSQL used for?",
+    "locale": "en",
+    "expectedChunkIds": ["stack:postgresql"]
+  },
+  {
+    "question": "Para que serve Docker?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["stack:docker"]
+  },
+  {
+    "question": "Como o RabbitMQ trabalha com um worker?",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["stack:rabbitmq"]
+  },
+  {
+    "question": "Explique SignalR e WebRTC com exemplo.",
+    "locale": "pt-BR",
+    "expectedChunkIds": ["stack:realtime"]
   }
 ]
